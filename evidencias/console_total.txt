@@ -1,0 +1,113 @@
+Ticketing console started with 3 independent SQLite replicas (total).
+Commands:
+  reserve PEER SEAT CUSTOMER   Book a seat on the selected replica
+  cancel  PEER SEAT CUSTOMER   Cancel your booking through the selected replica
+  race    SEAT ANA BRUNO      Concurrent local reservations at A and B
+  status  [PEER]              Consult available/occupied seats at each replica
+  history PEER                Show applied commands and their results
+  help                        Print this help
+  quit                        Close all processes
+
+Examples: reserve A A1 Ana | cancel B A1 Ana | race A2 Bruno Carla
+
+tickets> # A sample of real read and write operations across replicas
+tickets> status
+[A] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+[B] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+[C] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+tickets> reserve A A1 Ana
+Round 1: FIFO=True, complete=True, replicas_equal=True, order_equal=True, results_equal=True
+  Replica A: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': 'Ana'}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+  Replica B: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': 'Ana'}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+  Replica C: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': 'Ana'}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+tickets> status
+[A] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': 'Ana'}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+[B] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': 'Ana'}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+[C] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': 'Ana'}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+tickets> cancel B A1 Ana
+Round 2: FIFO=True, complete=True, replicas_equal=True, order_equal=True, results_equal=True
+  Replica A: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+  Replica B: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+  Replica C: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+tickets> status
+[A] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+[B] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+[C] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': None}]
+tickets> race A2 Bruno Carla
+Round 3: FIFO=True, complete=True, replicas_equal=True, order_equal=True, results_equal=True
+  Replica A: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': 'Bruno'}]
+  Replica B: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': 'Bruno'}]
+  Replica C: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': 'Bruno'}]
+tickets> status
+[A] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': 'Bruno'}]
+[B] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': 'Bruno'}]
+[C] seats: [{'event_id': 'concert-2026', 'seat_id': 'A1', 'holder': None}, {'event_id': 'concert-2026', 'seat_id': 'A2', 'holder': 'Bruno'}]
+tickets> history A
+[
+  {
+    "command_id": "9356c9c4da1040a78dd654d000b9933c",
+    "sender": "A",
+    "seq": 0,
+    "command": {
+      "command_id": "9356c9c4da1040a78dd654d000b9933c",
+      "customer": "Ana",
+      "event_id": "concert-2026",
+      "op": "RESERVE",
+      "seat_id": "A1"
+    },
+    "result": {
+      "reason": "RESERVED",
+      "status": "ACCEPTED"
+    }
+  },
+  {
+    "command_id": "2407fb4c0189448697737c184df2f933",
+    "sender": "B",
+    "seq": 0,
+    "command": {
+      "command_id": "2407fb4c0189448697737c184df2f933",
+      "customer": "Ana",
+      "event_id": "concert-2026",
+      "op": "CANCEL",
+      "seat_id": "A1"
+    },
+    "result": {
+      "reason": "CANCELLED",
+      "status": "ACCEPTED"
+    }
+  },
+  {
+    "command_id": "45784334ad2241e697f36b7917e5ccee",
+    "sender": "A",
+    "seq": 0,
+    "command": {
+      "command_id": "45784334ad2241e697f36b7917e5ccee",
+      "customer": "Bruno",
+      "event_id": "concert-2026",
+      "op": "RESERVE",
+      "seat_id": "A2"
+    },
+    "result": {
+      "reason": "RESERVED",
+      "status": "ACCEPTED"
+    }
+  },
+  {
+    "command_id": "a1349da1d263496486d80d9b00cd9050",
+    "sender": "B",
+    "seq": 0,
+    "command": {
+      "command_id": "a1349da1d263496486d80d9b00cd9050",
+      "customer": "Carla",
+      "event_id": "concert-2026",
+      "op": "RESERVE",
+      "seat_id": "A2"
+    },
+    "result": {
+      "reason": "SEAT_OCCUPIED",
+      "status": "REJECTED"
+    }
+  }
+]
+tickets> quit
+Log directory: /tmp/mpcomm_part3_console
