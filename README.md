@@ -226,12 +226,3 @@ Se `n` é o número de réplicas e `m` é o total de comandos de uma rodada, na 
 - Total: mantém a fase anterior e adiciona `mn(n−1)` DATA de propostas + `n(n−1)` FIN e respectivos ACKs.
 
 Assim, sem perdas, o total teórico de datagramas UDP é `2(m+n)(n−1)` no FIFO e `2(m+mn+2n)(n−1)` no total. Não inclui RPC, processamento local ou retransmissões. Há custo quadrático em `n` na disseminação de propostas por comando. A barreira também espera o membro mais lento. Uma alternativa da Parte 4 poderá reduzir essa troca, por exemplo usando um sequenciador ou outro protocolo de coordenação mais leve; comparar com esta implementação mantendo o critério de consistência. Nenhum protocolo da Parte 4 foi antecipado.
-
-## 8. Entrega e material complementar
-
-- [Validação e reprodução](docs/VALIDACAO.md)
-- [Decisões, hipóteses e garantias](docs/DECISOES_E_LIMITACOES.md)
-- [Roteiro de apresentação](docs/ROTEIRO_APRESENTACAO.md)
-- [Evidências](evidencias/README.md)
-
-A Parte 3 é entregue em repositório separado, com implementação e documentação. A Parte 2 permanece preservada. O vídeo não é citado na descrição específica da Parte 3; confirmar eventual exigência geral da disciplina.
