@@ -1,0 +1,1698 @@
+{
+  "generated_utc": "2026-12-14T18:20:25.513838+00:00",
+  "members": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "seats": [
+    [
+      "concert-2026",
+      "A1"
+    ],
+    [
+      "concert-2026",
+      "A2"
+    ]
+  ],
+  "mode": "total",
+  "loss_injection": {
+    "data_every": 0,
+    "ack_every": 0
+  },
+  "round_results": [
+    {
+      "round": "d8f7c430108e49b58a2c7aafee063235",
+      "mode": "total",
+      "counts_by_sender": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "fifo_valid": true,
+      "complete": true,
+      "payloads_equal": true,
+      "states_equal": true,
+      "histories_equal": true,
+      "order_equal": true,
+      "results_equal": true,
+      "keys_equal": true,
+      "validation_by_replica": {
+        "A": {
+          "fifo_valid": true,
+          "complete": true,
+          "violations": [],
+          "delivered": 2
+        },
+        "B": {
+          "fifo_valid": true,
+          "complete": true,
+          "violations": [],
+          "delivered": 2
+        },
+        "C": {
+          "fifo_valid": true,
+          "complete": true,
+          "violations": [],
+          "delivered": 2
+        },
+        "D": {
+          "fifo_valid": true,
+          "complete": true,
+          "violations": [],
+          "delivered": 2
+        },
+        "E": {
+          "fifo_valid": true,
+          "complete": true,
+          "violations": [],
+          "delivered": 2
+        }
+      },
+      "states": {
+        "A": [
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A1",
+            "holder": "Ana"
+          },
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A2",
+            "holder": null
+          }
+        ],
+        "B": [
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A1",
+            "holder": "Ana"
+          },
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A2",
+            "holder": null
+          }
+        ],
+        "C": [
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A1",
+            "holder": "Ana"
+          },
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A2",
+            "holder": null
+          }
+        ],
+        "D": [
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A1",
+            "holder": "Ana"
+          },
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A2",
+            "holder": null
+          }
+        ],
+        "E": [
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A1",
+            "holder": "Ana"
+          },
+          {
+            "event_id": "concert-2026",
+            "seat_id": "A2",
+            "holder": null
+          }
+        ]
+      },
+      "logs": {
+        "A": [
+          {
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "op": "RESERVE",
+              "event_id": "concert-2026",
+              "seat_id": "A1",
+              "customer": "Ana"
+            },
+            "order_key": [
+              2,
+              "B"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
+          {
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "E"
+            ],
+            "result": {
+              "status": "REJECTED",
+              "reason": "SEAT_OCCUPIED"
+            }
+          }
+        ],
+        "B": [
+          {
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "B"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
+          {
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "op": "RESERVE",
+              "event_id": "concert-2026",
+              "seat_id": "A1",
+              "customer": "Bruno"
+            },
+            "order_key": [
+              2,
+              "E"
+            ],
+            "result": {
+              "status": "REJECTED",
+              "reason": "SEAT_OCCUPIED"
+            }
+          }
+        ],
+        "C": [
+          {
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "B"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
+          {
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "E"
+            ],
+            "result": {
+              "status": "REJECTED",
+              "reason": "SEAT_OCCUPIED"
+            }
+          }
+        ],
+        "D": [
+          {
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "B"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
+          {
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "E"
+            ],
+            "result": {
+              "status": "REJECTED",
+              "reason": "SEAT_OCCUPIED"
+            }
+          }
+        ],
+        "E": [
+          {
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "B"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
+          {
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "E"
+            ],
+            "result": {
+              "status": "REJECTED",
+              "reason": "SEAT_OCCUPIED"
+            }
+          }
+        ]
+      },
+      "histories": {
+        "A": [
+          {
+            "command_id": "race-A",
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "RESERVED",
+              "status": "ACCEPTED"
+            }
+          },
+          {
+            "command_id": "race-B",
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "SEAT_OCCUPIED",
+              "status": "REJECTED"
+            }
+          }
+        ],
+        "B": [
+          {
+            "command_id": "race-A",
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "RESERVED",
+              "status": "ACCEPTED"
+            }
+          },
+          {
+            "command_id": "race-B",
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "SEAT_OCCUPIED",
+              "status": "REJECTED"
+            }
+          }
+        ],
+        "C": [
+          {
+            "command_id": "race-A",
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "RESERVED",
+              "status": "ACCEPTED"
+            }
+          },
+          {
+            "command_id": "race-B",
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "SEAT_OCCUPIED",
+              "status": "REJECTED"
+            }
+          }
+        ],
+        "D": [
+          {
+            "command_id": "race-A",
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "RESERVED",
+              "status": "ACCEPTED"
+            }
+          },
+          {
+            "command_id": "race-B",
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "SEAT_OCCUPIED",
+              "status": "REJECTED"
+            }
+          }
+        ],
+        "E": [
+          {
+            "command_id": "race-A",
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "RESERVED",
+              "status": "ACCEPTED"
+            }
+          },
+          {
+            "command_id": "race-B",
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "result": {
+              "reason": "SEAT_OCCUPIED",
+              "status": "REJECTED"
+            }
+          }
+        ]
+      },
+      "stats": {
+        "A": {
+          "delivered": 10,
+          "expected": 10,
+          "sent_udp": 12,
+          "sent_ack_udp": 12,
+          "retransmissions": 0,
+          "dropped_udp": 0,
+          "tx_complete": true,
+          "rx_complete": true,
+          "reported": false,
+          "error": null,
+          "peer_id": "A",
+          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "completed": true
+        },
+        "B": {
+          "delivered": 10,
+          "expected": 10,
+          "sent_udp": 12,
+          "sent_ack_udp": 12,
+          "retransmissions": 0,
+          "dropped_udp": 0,
+          "tx_complete": true,
+          "rx_complete": true,
+          "reported": false,
+          "error": null,
+          "peer_id": "B",
+          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "completed": true
+        },
+        "C": {
+          "delivered": 10,
+          "expected": 10,
+          "sent_udp": 12,
+          "sent_ack_udp": 12,
+          "retransmissions": 0,
+          "dropped_udp": 0,
+          "tx_complete": true,
+          "rx_complete": true,
+          "reported": false,
+          "error": null,
+          "peer_id": "C",
+          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "completed": true
+        },
+        "D": {
+          "delivered": 10,
+          "expected": 10,
+          "sent_udp": 12,
+          "sent_ack_udp": 12,
+          "retransmissions": 0,
+          "dropped_udp": 0,
+          "tx_complete": true,
+          "rx_complete": true,
+          "reported": false,
+          "error": null,
+          "peer_id": "D",
+          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "completed": true
+        },
+        "E": {
+          "delivered": 10,
+          "expected": 10,
+          "sent_udp": 12,
+          "sent_ack_udp": 12,
+          "retransmissions": 0,
+          "dropped_udp": 0,
+          "tx_complete": true,
+          "rx_complete": true,
+          "reported": false,
+          "error": null,
+          "peer_id": "E",
+          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "completed": true
+        }
+      },
+      "protocols": {
+        "A": {
+          "tentative": [
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "command_id": "race-A",
+                "op": "RESERVE",
+                "event_id": "concert-2026",
+                "seat_id": "A1",
+                "customer": "Ana"
+              },
+              "result": {
+                "proposed_clock": 1,
+                "proposer": "A"
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "command_id": "race-B",
+                "customer": "Bruno",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 2,
+                "proposer": "A"
+              }
+            }
+          ],
+          "proposals": [
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "origin": "A",
+                "seq": 0,
+                "command_id": "race-A",
+                "clock": 1
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 1,
+              "command": {
+                "origin": "B",
+                "seq": 0,
+                "command_id": "race-B",
+                "clock": 2
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            }
+          ],
+          "phase_stats": {
+            "commands": {
+              "delivered": 2,
+              "expected": 2,
+              "sent_udp": 8,
+              "sent_ack_udp": 5,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            },
+            "proposals": {
+              "delivered": 10,
+              "expected": 10,
+              "sent_udp": 12,
+              "sent_ack_udp": 12,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            }
+          }
+        },
+        "B": {
+          "tentative": [
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "command_id": "race-B",
+                "op": "RESERVE",
+                "event_id": "concert-2026",
+                "seat_id": "A1",
+                "customer": "Bruno"
+              },
+              "result": {
+                "proposed_clock": 1,
+                "proposer": "B"
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "command_id": "race-A",
+                "customer": "Ana",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 2,
+                "proposer": "B"
+              }
+            }
+          ],
+          "proposals": [
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "origin": "B",
+                "seq": 0,
+                "command_id": "race-B",
+                "clock": 1
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "origin": "A",
+                "seq": 0,
+                "command_id": "race-A",
+                "clock": 2
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            }
+          ],
+          "phase_stats": {
+            "commands": {
+              "delivered": 2,
+              "expected": 2,
+              "sent_udp": 8,
+              "sent_ack_udp": 5,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            },
+            "proposals": {
+              "delivered": 10,
+              "expected": 10,
+              "sent_udp": 12,
+              "sent_ack_udp": 12,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            }
+          }
+        },
+        "C": {
+          "tentative": [
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "command_id": "race-A",
+                "customer": "Ana",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 1,
+                "proposer": "C"
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "command_id": "race-B",
+                "customer": "Bruno",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 2,
+                "proposer": "C"
+              }
+            }
+          ],
+          "proposals": [
+            {
+              "sender": "C",
+              "seq": 0,
+              "command": {
+                "origin": "A",
+                "seq": 0,
+                "command_id": "race-A",
+                "clock": 1
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "origin": "B",
+                "seq": 0,
+                "command_id": "race-B",
+                "clock": 2
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            }
+          ],
+          "phase_stats": {
+            "commands": {
+              "delivered": 2,
+              "expected": 2,
+              "sent_udp": 4,
+              "sent_ack_udp": 6,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            },
+            "proposals": {
+              "delivered": 10,
+              "expected": 10,
+              "sent_udp": 12,
+              "sent_ack_udp": 12,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            }
+          }
+        },
+        "D": {
+          "tentative": [
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "command_id": "race-A",
+                "customer": "Ana",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 1,
+                "proposer": "D"
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "command_id": "race-B",
+                "customer": "Bruno",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 2,
+                "proposer": "D"
+              }
+            }
+          ],
+          "proposals": [
+            {
+              "sender": "D",
+              "seq": 0,
+              "command": {
+                "origin": "A",
+                "seq": 0,
+                "command_id": "race-A",
+                "clock": 1
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 1,
+              "command": {
+                "origin": "B",
+                "seq": 0,
+                "command_id": "race-B",
+                "clock": 2
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            }
+          ],
+          "phase_stats": {
+            "commands": {
+              "delivered": 2,
+              "expected": 2,
+              "sent_udp": 4,
+              "sent_ack_udp": 6,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            },
+            "proposals": {
+              "delivered": 10,
+              "expected": 10,
+              "sent_udp": 12,
+              "sent_ack_udp": 12,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            }
+          }
+        },
+        "E": {
+          "tentative": [
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "command_id": "race-A",
+                "customer": "Ana",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 1,
+                "proposer": "E"
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "command_id": "race-B",
+                "customer": "Bruno",
+                "event_id": "concert-2026",
+                "op": "RESERVE",
+                "seat_id": "A1"
+              },
+              "result": {
+                "proposed_clock": 2,
+                "proposer": "E"
+              }
+            }
+          ],
+          "proposals": [
+            {
+              "sender": "E",
+              "seq": 0,
+              "command": {
+                "origin": "A",
+                "seq": 0,
+                "command_id": "race-A",
+                "clock": 1
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "E",
+              "seq": 1,
+              "command": {
+                "origin": "B",
+                "seq": 0,
+                "command_id": "race-B",
+                "clock": 2
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "D",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            }
+          ],
+          "phase_stats": {
+            "commands": {
+              "delivered": 2,
+              "expected": 2,
+              "sent_udp": 4,
+              "sent_ack_udp": 6,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            },
+            "proposals": {
+              "delivered": 10,
+              "expected": 10,
+              "sent_udp": 12,
+              "sent_ack_udp": 12,
+              "retransmissions": 0,
+              "dropped_udp": 0,
+              "tx_complete": true,
+              "rx_complete": true,
+              "reported": false,
+              "error": null
+            }
+          }
+        }
+      },
+      "phase_stats": {
+        "A": {
+          "commands": {
+            "delivered": 2,
+            "expected": 2,
+            "sent_udp": 8,
+            "sent_ack_udp": 5,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          },
+          "proposals": {
+            "delivered": 10,
+            "expected": 10,
+            "sent_udp": 12,
+            "sent_ack_udp": 12,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          }
+        },
+        "B": {
+          "commands": {
+            "delivered": 2,
+            "expected": 2,
+            "sent_udp": 8,
+            "sent_ack_udp": 5,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          },
+          "proposals": {
+            "delivered": 10,
+            "expected": 10,
+            "sent_udp": 12,
+            "sent_ack_udp": 12,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          }
+        },
+        "C": {
+          "commands": {
+            "delivered": 2,
+            "expected": 2,
+            "sent_udp": 4,
+            "sent_ack_udp": 6,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          },
+          "proposals": {
+            "delivered": 10,
+            "expected": 10,
+            "sent_udp": 12,
+            "sent_ack_udp": 12,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          }
+        },
+        "D": {
+          "commands": {
+            "delivered": 2,
+            "expected": 2,
+            "sent_udp": 4,
+            "sent_ack_udp": 6,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          },
+          "proposals": {
+            "delivered": 10,
+            "expected": 10,
+            "sent_udp": 12,
+            "sent_ack_udp": 12,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          }
+        },
+        "E": {
+          "commands": {
+            "delivered": 2,
+            "expected": 2,
+            "sent_udp": 4,
+            "sent_ack_udp": 6,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          },
+          "proposals": {
+            "delivered": 10,
+            "expected": 10,
+            "sent_udp": 12,
+            "sent_ack_udp": 12,
+            "retransmissions": 0,
+            "dropped_udp": 0,
+            "tx_complete": true,
+            "rx_complete": true,
+            "reported": false,
+            "error": null
+          }
+        }
+      },
+      "retransmissions": 0,
+      "udp_datagrams": 176,
+      "elapsed_ms": 302.04
+    }
+  ],
+  "all_fifo_valid": true,
+  "all_complete": true,
+  "final_states_equal": true,
+  "all_states_equal": true,
+  "all_orders_equal": true,
+  "all_histories_equal": true,
+  "all_results_equal": true,
+  "udp_datagrams": 176,
+  "retransmissions": 0,
+  "elapsed_ms": 302.04
+}

@@ -79,7 +79,7 @@ def execute_line(cluster, line, peer_ids=('A','B','C'), round_index=0):
 
 def main():
     ap = argparse.ArgumentParser(description='Interactive replicated booking terminal')
-    ap.add_argument('--mode', choices=['fifo', 'total'], default='total')
+    ap.add_argument('--mode', choices=['fifo', 'total', 'sequencer'], default='sequencer')
     ap.add_argument('--script', type=Path, help='Optional text file with one command per line')
     ap.add_argument('--output-dir', type=Path, default=None)
     ap.add_argument('--drop-data-every', type=int, default=1)

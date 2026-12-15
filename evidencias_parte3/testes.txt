@@ -1,0 +1,120 @@
+test_three_peers_fifo_under_data_and_ack_loss (test_integration.LiveSystemTests.test_three_peers_fifo_under_data_and_ack_loss) ... ok
+test_deterministic_loss_once (test_protocol.ProtocolUnitTests.test_deterministic_loss_once) ... ok
+test_duplicate_suppression (test_protocol.ProtocolUnitTests.test_duplicate_suppression) ... ok
+test_fifo_buffering_out_of_order (test_protocol.ProtocolUnitTests.test_fifo_buffering_out_of_order) ... ok
+test_fifo_failure_detected (test_protocol.ProtocolUnitTests.test_fifo_failure_detected) ... ok
+test_fifo_is_not_total_order (test_protocol.ProtocolUnitTests.test_fifo_is_not_total_order) ... ok
+test_fin_must_not_end_before_all_data (test_protocol.ProtocolUnitTests.test_fin_must_not_end_before_all_data) ... ok
+test_invalid_packets (test_protocol.ProtocolUnitTests.test_invalid_packets) ... ok
+test_invalid_plan_reused_ids_rejected (test_ticketing_domain.DeliveryAndPlanTests.test_invalid_plan_reused_ids_rejected) ... ok
+test_payloads_are_delivered_in_fifo_order (test_ticketing_domain.DeliveryAndPlanTests.test_payloads_are_delivered_in_fifo_order) ... ok
+test_duplicate_command_does_not_apply_twice (test_ticketing_domain.TicketStoreTests.test_duplicate_command_does_not_apply_twice) ... ok
+test_order_matters_between_senders (test_ticketing_domain.TicketStoreTests.test_order_matters_between_senders) ... ok
+test_reserve_and_cancel_with_owner_validation (test_ticketing_domain.TicketStoreTests.test_reserve_and_cancel_with_owner_validation) ... ok
+test_sqlite_persists_commands_between_process_lifetimes (test_ticketing_domain.TicketStoreTests.test_sqlite_persists_commands_between_process_lifetimes) ... ok
+test_unknown_seat_rejected_without_crash (test_ticketing_domain.TicketStoreTests.test_unknown_seat_rejected_without_crash) ... ok
+test_concurrent_double_booking_diverges_despite_fifo (test_ticketing_integration.TicketingIntegration.test_concurrent_double_booking_diverges_despite_fifo) ... Initializing 3 SQLite replicas (fifo) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=1 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=False; order_equal=False; histories_equal=False; UDP_datagrams=36; retransmissions=10
+  Replica A: [('A1', 'Ana')]
+  Replica B: [('A1', 'Bruno')]
+  Replica C: [('A1', 'Ana')]
+Report: /tmp/tmpoch7zpdf/conflict/report.json
+ok
+test_independent_bookings_converge (test_ticketing_integration.TicketingIntegration.test_independent_bookings_converge) ... Initializing 3 SQLite replicas (fifo) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=1 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=False; histories_equal=False; UDP_datagrams=36; retransmissions=10
+  Replica A: [('A1', 'Ana'), ('A2', 'Bruno')]
+  Replica B: [('A1', 'Ana'), ('A2', 'Bruno')]
+  Replica C: [('A1', 'Ana'), ('A2', 'Bruno')]
+Report: /tmp/tmpuwdnjh4s/independent/report.json
+ok
+test_multi_round_workflow_persists_replicated_state (test_ticketing_integration.TicketingIntegration.test_multi_round_workflow_persists_replicated_state) ... Initializing 3 SQLite replicas (fifo) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=0 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=30; retransmissions=8
+  Replica A: [('A1', 'Ana')]
+  Replica B: [('A1', 'Ana')]
+  Replica C: [('A1', 'Ana')]
+Round 2: A=0 command(s), B=1 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=30; retransmissions=8
+  Replica A: no occupied seats
+  Replica B: no occupied seats
+  Replica C: no occupied seats
+Round 3: A=0 command(s), B=0 command(s), C=1 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=30; retransmissions=8
+  Replica A: [('A1', 'Carla')]
+  Replica B: [('A1', 'Carla')]
+  Replica C: [('A1', 'Carla')]
+Report: /tmp/tmp8jgwyws6/workflow/report.json
+ok
+test_reservation_cancellation_preserves_fifo (test_ticketing_integration.TicketingIntegration.test_reservation_cancellation_preserves_fifo) ... Initializing 3 SQLite replicas (fifo) and UDP/XML-RPC services...
+Round 1: A=2 command(s), B=0 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=36; retransmissions=10
+  Replica A: no occupied seats
+  Replica B: no occupied seats
+  Replica C: no occupied seats
+Report: /tmp/tmpijf008u_/fifo/report.json
+ok
+test_agreement_with_different_arrival_orders (test_total_order.AgreementTests.test_agreement_with_different_arrival_orders) ... ok
+test_incomplete_agreement_rejected (test_total_order.AgreementTests.test_incomplete_agreement_rejected) ... ok
+test_invalid_proposals_rejected (test_total_order.AgreementTests.test_invalid_proposals_rejected) ... ok
+test_local_batch_rolls_back (test_total_order.AgreementTests.test_local_batch_rolls_back) ... ok
+test_non_fifo_proposals_rejected (test_total_order.AgreementTests.test_non_fifo_proposals_rejected) ... ok
+test_conflict_one_winner_under_losses (test_total_order.TotalOrderIntegration.test_conflict_one_winner_under_losses) ... Initializing 3 SQLite replicas (total) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=1 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=96; retransmissions=28
+  Replica A: [('A1', 'Bruno')]
+  Replica B: [('A1', 'Bruno')]
+  Replica C: [('A1', 'Bruno')]
+Report: /tmp/tmp5u6ya1c7/total/report.json
+ok
+test_fifo_reserve_cancel (test_total_order.TotalOrderIntegration.test_fifo_reserve_cancel) ... Initializing 3 SQLite replicas (total) and UDP/XML-RPC services...
+Round 1: A=2 command(s), B=0 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=96; retransmissions=28
+  Replica A: no occupied seats
+  Replica B: no occupied seats
+  Replica C: no occupied seats
+Report: /tmp/tmpd79xttbj/total/report.json
+ok
+test_five_replicas_multiple_contenders (test_total_order.TotalOrderIntegration.test_five_replicas_multiple_contenders) ... Initializing 5 SQLite replicas (total) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=1 command(s), C=1 command(s), D=1 command(s), E=1 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=560; retransmissions=180
+  Replica A: [('A1', 'B')]
+  Replica B: [('A1', 'B')]
+  Replica C: [('A1', 'B')]
+  Replica D: [('A1', 'B')]
+  Replica E: [('A1', 'B')]
+Report: /tmp/tmpx55l07kd/total/report.json
+ok
+test_independent_reservations_no_losses (test_total_order.TotalOrderIntegration.test_independent_reservations_no_losses) ... Initializing 3 SQLite replicas (total) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=1 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=56; retransmissions=0
+  Replica A: [('A1', 'Ana'), ('A2', 'Bruno')]
+  Replica B: [('A1', 'Ana'), ('A2', 'Bruno')]
+  Replica C: [('A1', 'Ana'), ('A2', 'Bruno')]
+Report: /tmp/tmpcpg7zhzh/total/report.json
+ok
+test_no_sqlite_write_before_commit_and_idempotent_commit (test_total_order.TotalOrderIntegration.test_no_sqlite_write_before_commit_and_idempotent_commit) ... ok
+test_three_rounds_and_persistence (test_total_order.TotalOrderIntegration.test_three_rounds_and_persistence) ... Initializing 3 SQLite replicas (total) and UDP/XML-RPC services...
+Round 1: A=1 command(s), B=0 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=72; retransmissions=20
+  Replica A: [('A1', 'Ana')]
+  Replica B: [('A1', 'Ana')]
+  Replica C: [('A1', 'Ana')]
+Round 2: A=0 command(s), B=1 command(s), C=0 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=72; retransmissions=20
+  Replica A: no occupied seats
+  Replica B: no occupied seats
+  Replica C: no occupied seats
+Round 3: A=0 command(s), B=0 command(s), C=1 command(s)
+  FIFO=True; complete=True; replicas_equal=True; order_equal=True; histories_equal=True; UDP_datagrams=72; retransmissions=20
+  Replica A: [('A1', 'Carla')]
+  Replica B: [('A1', 'Carla')]
+  Replica C: [('A1', 'Carla')]
+Report: /tmp/tmphjln9va_/total/report.json
+ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 46.814s
+
+OK

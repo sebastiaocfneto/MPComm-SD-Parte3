@@ -1,0 +1,122 @@
+{
+  "generated_utc": "2026-12-14T18:20:57.795745+00:00",
+  "scenario": "conflict (two reservations for one seat)",
+  "repetitions_per_condition": 2,
+  "total_runs": 16,
+  "loss_model": {
+    "sem_perdas": [
+      0,
+      0
+    ],
+    "com_perdas": [
+      1,
+      3
+    ]
+  },
+  "groups": [
+    {
+      "replicas": 3,
+      "loss": "sem_perdas",
+      "mode": "fifo",
+      "runs": 2,
+      "convergent": 0,
+      "equal_orders": 0,
+      "equal_histories": 0,
+      "equal_results": 0,
+      "mean_datagrams": 20,
+      "mean_retransmissions": 0,
+      "mean_elapsed_ms": 99.76
+    },
+    {
+      "replicas": 3,
+      "loss": "sem_perdas",
+      "mode": "total",
+      "runs": 2,
+      "convergent": 2,
+      "equal_orders": 2,
+      "equal_histories": 2,
+      "equal_results": 2,
+      "mean_datagrams": 56,
+      "mean_retransmissions": 0,
+      "mean_elapsed_ms": 220.4
+    },
+    {
+      "replicas": 3,
+      "loss": "com_perdas",
+      "mode": "fifo",
+      "runs": 2,
+      "convergent": 0,
+      "equal_orders": 0,
+      "equal_histories": 0,
+      "equal_results": 0,
+      "mean_datagrams": 36,
+      "mean_retransmissions": 10,
+      "mean_elapsed_ms": 195.51
+    },
+    {
+      "replicas": 3,
+      "loss": "com_perdas",
+      "mode": "total",
+      "runs": 2,
+      "convergent": 2,
+      "equal_orders": 2,
+      "equal_histories": 2,
+      "equal_results": 2,
+      "mean_datagrams": 96,
+      "mean_retransmissions": 28,
+      "mean_elapsed_ms": 409.46
+    },
+    {
+      "replicas": 5,
+      "loss": "sem_perdas",
+      "mode": "fifo",
+      "runs": 2,
+      "convergent": 0,
+      "equal_orders": 0,
+      "equal_histories": 0,
+      "equal_results": 0,
+      "mean_datagrams": 56,
+      "mean_retransmissions": 0,
+      "mean_elapsed_ms": 123.57
+    },
+    {
+      "replicas": 5,
+      "loss": "sem_perdas",
+      "mode": "total",
+      "runs": 2,
+      "convergent": 2,
+      "equal_orders": 2,
+      "equal_histories": 2,
+      "equal_results": 2,
+      "mean_datagrams": 176,
+      "mean_retransmissions": 0,
+      "mean_elapsed_ms": 280.99
+    },
+    {
+      "replicas": 5,
+      "loss": "com_perdas",
+      "mode": "fifo",
+      "runs": 2,
+      "convergent": 0,
+      "equal_orders": 0,
+      "equal_histories": 0,
+      "equal_results": 0,
+      "mean_datagrams": 104,
+      "mean_retransmissions": 28,
+      "mean_elapsed_ms": 226.45
+    },
+    {
+      "replicas": 5,
+      "loss": "com_perdas",
+      "mode": "total",
+      "runs": 2,
+      "convergent": 2,
+      "equal_orders": 2,
+      "equal_histories": 2,
+      "equal_results": 2,
+      "mean_datagrams": 304,
+      "mean_retransmissions": 88,
+      "mean_elapsed_ms": 429.0
+    }
+  ]
+}

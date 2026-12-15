@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-14T18:20:00.012718+00:00",
+  "generated_utc": "2026-12-14T19:25:16.351280+00:00",
   "members": [
     "A",
     "B",
@@ -22,7 +22,7 @@
   },
   "round_results": [
     {
-      "round": "77a055ed727749b095ce5beca8474727",
+      "round": "eba534e014d44272823672b166172fa9",
       "mode": "total",
       "counts_by_sender": {
         "A": 1,
@@ -334,7 +334,7 @@
           "reported": false,
           "error": null,
           "peer_id": "A",
-          "round": "77a055ed727749b095ce5beca8474727:proposals",
+          "round": "eba534e014d44272823672b166172fa9:proposals",
           "completed": true
         },
         "B": {
@@ -349,7 +349,7 @@
           "reported": false,
           "error": null,
           "peer_id": "B",
-          "round": "77a055ed727749b095ce5beca8474727:proposals",
+          "round": "eba534e014d44272823672b166172fa9:proposals",
           "completed": true
         },
         "C": {
@@ -364,7 +364,7 @@
           "reported": false,
           "error": null,
           "peer_id": "C",
-          "round": "77a055ed727749b095ce5beca8474727:proposals",
+          "round": "eba534e014d44272823672b166172fa9:proposals",
           "completed": true
         }
       },
@@ -596,7 +596,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "A",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -609,7 +609,7 @@
               }
             },
             {
-              "sender": "A",
+              "sender": "C",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -872,7 +872,20 @@
       },
       "retransmissions": 0,
       "udp_datagrams": 56,
-      "elapsed_ms": 220.65
+      "rpc_calls": 48,
+      "rpc_calls_by_method": {
+        "prepare": 3,
+        "stage_local": 6,
+        "start_multicast": 6,
+        "get_status": 15,
+        "prepare_proposals": 3,
+        "commit_total": 3,
+        "read_protocol": 3,
+        "read_log": 3,
+        "read_state": 3,
+        "read_history": 3
+      },
+      "elapsed_ms": 281.76
     }
   ],
   "all_fifo_valid": true,
@@ -884,5 +897,6 @@
   "all_results_equal": true,
   "udp_datagrams": 56,
   "retransmissions": 0,
-  "elapsed_ms": 220.65
+  "rpc_calls": 48,
+  "elapsed_ms": 281.76
 }

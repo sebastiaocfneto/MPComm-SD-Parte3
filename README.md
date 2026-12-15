@@ -1,6 +1,6 @@
 # MPComm — Trabalho Final de Sistemas Distribuídos — Parte 3
 
-**Ordenação total distribuída para um sistema de reservas de ingressos com réplicas SQLite.**
+**Ordenação total e consistência de reservas replicadas com acordo distribuído e sequenciador fixo.**
 
 Universidade Federal de Goiás (UFG) — Ciência da Computação — Sistemas Distribuídos (2026/2).
 
@@ -12,108 +12,69 @@ Universidade Federal de Goiás (UFG) — Ciência da Computação — Sistemas D
 
 Este repositório evolui a [Parte 2](https://github.com/sebastiaocfneto/MPComm-SD-Parte2), commit [`3e0c8b7`](https://github.com/sebastiaocfneto/MPComm-SD-Parte2/commit/3e0c8b75b2fae6a6d8bb6993ea344be8c25606e7), baseada no [MPComm original](https://github.com/professorfabio/MPComm) e na [Parte 1](https://github.com/sebastiaocfneto/MPComm-SD-Parte1). O código e os testes dos protocolos anteriores continuam disponíveis para comparação e regressão.
 
-## 1. Objetivo e problema
+## 1. Objetivo
 
 A Parte 2 implementou operações de reserva e cancelamento em bancos SQLite independentes, replicadas por multicast confiável UDP com FIFO por emissor. Se A reserva o último ingresso para Ana e B reserva o mesmo ingresso para Bruno, a recepção de todas as mensagens não impede que A e B escolham titulares diferentes. O problema é a ordem de execução dos comandos não comutativos, não a perda de mensagens.
 
-Nesta etapa, a mesma aplicação opera em dois modos:
+Comparamos duas soluções de ordenação total. No acordo distribuído, as réplicas calculam a prioridade final de cada comando a partir das propostas do grupo. No modo com sequenciador, um primário define a sequência e a distribui. Avaliamos se as réplicas terminam cada rodada com o mesmo estado, histórico e decisões.
 
-- `fifo`: referência da Parte 2. Aplica comandos na ordem FIFO de recepção; escritas locais concorrentes podem divergir.
-- `total` (padrão da CLI): aguarda o acordo distribuído de timestamps lógicos e entrega a mesma sequência de comandos a cada máquina de estados. Nenhuma operação local é aplicada antecipadamente.
+A aplicação, as regras de reserva/cancelamento, os bancos independentes e o transporte confiável são mantidos. Os três modos estão disponíveis no mesmo código:
 
-O protocolo mantém o uso de sockets UDP (fan-out para os membros do grupo), ACK, retransmissão e FIFO. O plano de controle permanece XML-RPC. Cada processo possui seu próprio banco; não há banco compartilhado nem leitura direta do SQLite de outra réplica.
+| Modo | Mecanismo | Consistência após rodada concluída |
+| --- | --- | --- |
+| `fifo` | Parte 2 — FIFO por origem, aplicação local antecipada | Pode divergir em conflitos |
+| `total` | multicast e propostas de todos os membros | Sim, sob hipóteses |
+| `sequencer` | envio ao primário e multicast ordenado | Sim, sob hipóteses |
 
-## 2. Execução e demonstração
+Os nomes de arquivos e campos históricos dos experimentos foram preservados para reprodução. O programa benchmark_part3.py compara FIFO e acordo distribuído. O programa benchmark_part4.py compara acordo distribuído e sequenciador.
 
-Requisitos: Python 3.11+ (biblioteca padrão: SQLite, sockets e XML-RPC). Não exige `pip install`, Docker ou servidor externo. Na raiz:
+## 2. Executar
+
+Python 3.11+; somente biblioteca padrão. Não precisa de pip, Docker, banco externo ou credenciais. Execute na raiz:
 
 ```powershell
 python -m unittest discover -s tests -v
 python run_ticketing.py --scenario conflict --mode fifo
 python run_ticketing.py --scenario conflict --mode total
-python run_ticketing.py --scenario workflow
-python run_ticketing.py --scenario fifo
-python run_ticketing.py --scenario independent
+python run_ticketing.py --scenario conflict --mode sequencer
+python run_ticketing.py --scenario workflow --mode sequencer
+python run_ticketing.py --scenario conflict --mode sequencer --peers 5
 ```
 
-No cenário `conflict`, o modo FIFO deve apresentar `replicas_equal=False` e `order_equal=False`, embora `FIFO=True` e `complete=True`. No modo total, `replicas_equal=True`, `order_equal=True`, `histories_equal=True`, `FIFO=True` e `complete=True`. O vencedor da disputa pode variar de uma execução para outra; dentro de uma execução todas as réplicas devem concordar sobre ele e rejeitar o outro comando.
+O modo padrão da CLI é `sequencer`. Em ambos os modos coordenados, espera-se `FIFO=True`, `complete=True`, `replicas_equal=True`, `order_equal=True`, `histories_equal=True`. O cenário de duas reservas concorrentes deve aceitar exatamente uma. A saída contém datagramas UDP e retransmissões. Todos os relatórios são gravados em `logs/` junto com os bancos SQLite individuais. Os experimentos usam processos independentes e sockets reais em localhost.
 
-Os scripts iniciam processos reais e portas temporárias no localhost; cada execução gera `logs/ticketing_.../report.json` e bancos `replica-A.sqlite3`, etc. Não se sobrescreve uma pasta de resultados já preenchida.
-
-**Sem perdas artificiais:**
+Para comparar sem perdas artificiais:
 
 ```powershell
 python run_ticketing.py --scenario conflict --mode total --drop-data-every 0 --drop-ack-every 0
+python run_ticketing.py --scenario conflict --mode sequencer --drop-data-every 0 --drop-ack-every 0
 ```
 
-**Com cinco réplicas e plano personalizado:**
+Console e plano personalizado:
 
 ```powershell
-python run_ticketing.py --scenario conflict --mode total --peers 5
-python run_ticketing.py --plan examples/plano_personalizado.json --mode total
+python console_ticketing.py --mode sequencer
+python console_ticketing.py --mode sequencer --script examples/roteiro_console.txt
+python run_ticketing.py --mode sequencer --plan examples/plano_personalizado.json
 ```
 
-**Console interativo:**
+No console, `status`, `race A1 Ana Bruno`, `history A`, `history B`, `cancel A A1 Ana`, `status`, `quit`. Faça a disputa em um assento inicialmente livre. A escolha do vencedor depende da ordem do primário; no cenário padrão ele recebe seu próprio comando primeiro.
 
-```powershell
-python console_ticketing.py --mode total
-```
+## 3. Estratégias de ordenação total
 
-```text
-status
-race A1 Ana Bruno
-history A
-history B
-status
-quit
-```
+### Acordo distribuído
 
-Para repetir em FIFO, encerre a sessão e abra `python console_ticketing.py --mode fifo`. Os comandos `reserve A A1 Ana`, `cancel B A1 Ana` e `status [PEER]` mantêm a semântica da Parte 2. `race` propõe duas operações conflitantes na mesma rodada. A CLI só retorna o resultado da rodada depois de todos os peers concluírem; a leitura direta em outro cliente durante um commit não possui garantia de snapshot global.
 
-## 3. Arquitetura
+O mecanismo usa a ideia clássica de propor prioridades e escolher uma prioridade acordada, como em protocolos da família ISIS. Esta é uma **variante didática por rodadas finitas**, com divulgação de propostas para todos; não é a implementação completa do ISIS online. A referência conceitual consultada é [Group Communication, Membership, and Failure Detection — Rutgers](https://people.cs.rutgers.edu/~pxk/classes/417/notes/groups.html), seção sobre total order multicast.
 
-```mermaid
-flowchart TB
-    D[Cliente / orquestrador de rodadas] -->|RPC: preparar, iniciar, aguardar| A
-    D -->|RPC: preparar, iniciar, aguardar| B
-    D -->|RPC: preparar, iniciar, aguardar| C
-    G[GroupMngr: registro e descoberta RPC] -.-> A
-    G -.-> B
-    G -.-> C
-    subgraph Replicas [Processos independentes]
-      A[Peer A: FIFO + acordo local] --> DA[(SQLite A)]
-      B[Peer B: FIFO + acordo local] --> DB[(SQLite B)]
-      C[Peer C: FIFO + acordo local] --> DC[(SQLite C)]
-    end
-    A <-->|UDP comandos e propostas; ACK/FIN| B
-    B <-->|UDP comandos e propostas; ACK/FIN| C
-    A <-->|UDP comandos e propostas; ACK/FIN| C
-```
-
-| Arquivo | Papel |
-| --- | --- |
-| `ticketing/total_order.py` | Acordo de prioridades: contadores, validação das propostas, cálculo da ordem final |
-| `total_order_peer.py` | Processo de réplica que executa duas fases UDP e aplica a ordem acordada localmente |
-| `reliable_multicast.py` | Transporte confiável FIFO reutilizado; contabiliza datagramas de dados e ACK |
-| `ticketing_peer.py` | Modo FIFO anterior e infraestrutura RPC/UDP compartilhada |
-| `ticketing/store.py` | Máquina de estados determinística SQLite; transação local por lote no modo total |
-| `run_ticketing.py` | Criação do grupo, barreiras de fase, coleta e comparação de resultados; não calcula a ordem |
-| `console_ticketing.py` | CLI para interagir com os modos FIFO e total |
-| `benchmark_part3.py` | Experimentos comparáveis com mesmas operações, número de réplicas e perdas |
-| `tests/` | Regressões da Parte 1/2, invariantes do acordo e integrações multiprocessos |
-
-## 4. Protocolo de ordenação total
-
-O mecanismo usa a ideia clássica de propor prioridades e escolher uma prioridade acordada, como em protocolos da família ISIS. Esta é uma **variante didática por rodadas finitas**, com divulgação de propostas para todos; não é a implementação completa do ISIS online. O material exato do Capítulo 5 da disciplina não foi disponibilizado nesta elaboração. A referência conceitual consultada é [Group Communication, Membership, and Failure Detection — Rutgers](https://people.cs.rutgers.edu/~pxk/classes/417/notes/groups.html), seção sobre total order multicast.
-
-### Fase 1 — disseminar comandos tentativos
+#### Fase 1 — disseminar comandos tentativos
 
 1. O orquestrador fixa os participantes e contagens de mensagens de cada origem; cada peer recebe apenas seus próprios comandos por RPC.
 2. Cada peer propaga seus comandos por UDP confiável FIFO (inclui a entrega local). Nesta fase, `accept_command` registra a mensagem e aumenta o contador lógico local; **não grava a reserva no SQLite**.
 3. A identidade de uma mensagem é `(rodada, emissor, sequência)`, com `command_id` único na aplicação. Cada réplica registra uma proposta `(contador, ID da réplica)` para cada mensagem recebida.
 4. A fase só avança depois que todos os comandos e FINs chegaram e todas as transmissões foram confirmadas.
 
-### Fase 2 — acordo distribuído
+#### Fase 2 — acordo distribuído
 
 Cada réplica envia suas propostas a todos os outros membros via outro multicast FIFO confiável, identificado por `rodada:proposals`. Uma proposta é um payload com `origin`, `seq`, `command_id` e `clock`; o emissor do envelope identifica o proponente. Para **cada** comando, cada réplica reúne a proposta de todos os membros e calcula independentemente:
 
@@ -133,7 +94,7 @@ sequenceDiagram
     O->>A: preparar comando A
     O->>B: preparar comando B
     O->>C: preparar sem comando local
-    Note over A,C: Fase 1: multicast confiável; apenas buffer + contador
+    Note over A,C: Fase 1: multicast confiável, apenas buffer + contador
     A->>B: DATA mA
     A->>C: DATA mA
     B->>A: DATA mB
@@ -155,7 +116,7 @@ sequenceDiagram
 
 ACKs, FINs e retries foram omitidos no diagrama para legibilidade. O orquestrador conduz as barreiras, mas não escolhe prioridades, não ordena o conjunto centralmente e não decide o titular do ingresso. A ordem é derivada de recepções reais e propostas independentes.
 
-### Exemplo ilustrativo
+#### Exemplo ilustrativo
 
 | Mensagem | Proposta A | Proposta B | Proposta C | Máximo acordado |
 | --- | --- | --- | --- | --- |
@@ -164,7 +125,7 @@ ACKs, FINs e retries foram omitidos no diagrama para legibilidade. O orquestrado
 
 Neste exemplo, `(2,B) < (2,C)`: Ana é aceita e Bruno é rejeitado em todas as réplicas. Se a chegada em C mudar, outra ordem poderá ser acordada. O requisito é acordo dentro de uma execução, não escolher sempre a mesma pessoa em todas as execuções.
 
-## 5. Por que a consistência é garantida sob as hipóteses?
+#### Garantias do acordo distribuído
 
 - **Acordo sobre a ordem:** a entrega confiável da matriz de propostas dá a todos os peers corretos o mesmo conjunto de valores. `max` e a comparação lexicográfica são determinísticos; por consequência, a sequência final é idêntica.
 - **Integridade e completude:** o transporte usa sequência, ACK e retransmissão e rejeita mensagens inconsistentes; o acordo exige uma proposta de cada membro para cada comando esperado. O identificador de comando e a transação SQLite evitam reaplicação. A rodada incompleta não é reportada como bem-sucedida.
@@ -176,10 +137,109 @@ Neste exemplo, `(2,B) < (2,C)`: Ana é aceita e Bruno é rejeitado em todas as r
 
 **O que não é garantido:** tolerância a crash/partição permanente, consenso sob falhas, disponibilidade diante de indisponibilidade de um membro, atomicidade distribuída do commit ou linearizabilidade para leituras concorrentes fora da CLI. O commit é transacional apenas dentro de cada SQLite; uma falha durante a aplicação em parte dos peers pode impedir a convergência até que se faça recuperação (não implementada). A aplicação não deve ser usada para venda real. Os processos não são autenticados; o laboratório usa rede local controlada. Timeout e perda permanente abortam a execução em vez de declarar sucesso.
 
-## 6. Validação experimental
+
+### Sequenciador fixo
+
+```mermaid
+flowchart TB
+    O[Cliente / orquestrador: RPC e barreiras] -.-> A
+    O -.-> B
+    O -.-> C
+    G[GroupMngr: descoberta RPC] -.-> A
+    G -.-> B
+    G -.-> C
+    A[Replica A: primario sequenciador] --> DA[(SQLite A)]
+    B[Replica B] --> DB[(SQLite B)]
+    C[Replica C] --> DC[(SQLite C)]
+    B -->|UDP: comando tentativo| A
+    C -->|UDP: comando tentativo| A
+    A -->|UDP: fluxo ordenado| B
+    A -->|UDP: fluxo ordenado| C
+```
+
+- **Plano de controle**: o orquestrador prepara os membros e contagens, ativa as fases, espera a conclusão e coleta evidências por XML-RPC. Não calcula a ordem, não recebe todos os comandos para ordená-los e não envia a ordem final às réplicas. Como nas partes anteriores, a CLI prepara o plano de trabalho; a decisão de ordem é do primário.
+- **Plano de dados**: UDP confiável com ACK, retransmissão, filas de retenção FIFO e supressão de duplicatas. Rotas direcionadas substituem a topologia completa somente no modo `sequencer`. Multicast é fan-out UDP, tal como no MPComm original, e não multicast IP nativo.
+- **Aplicação**: máquina de estados determinística de reserva/cancelamento, consulta e histórico. Cada processo mantém um SQLite independente.
+
+### Fase 1 — submissão de comandos
+
+O primário é o membro de menor ID lexicográfico no grupo fixado (normalmente A). Não há eleição dinâmica. Cada secundário envia seus próprios comandos, numerados por origem, **apenas ao primário** por UDP; também guarda uma cópia tentativa local para validação. O primário guarda os próprios comandos localmente. Todo comando que chega ao primário é retido até que os anteriores da mesma origem estejam presentes. O primário registra a ordem efetiva de entrega FIFO. Nenhuma reserva é gravada nesta fase. A fase termina depois de todos os DATA e FIN esperados serem confirmados.
+
+### Fase 2 — disseminação da sequência
+
+O primário associa a cada comando uma posição consecutiva global da rodada, a partir da sua ordem de entrega. É o único emissor de DATA/FIN de rede nesta fase. Cada DATA contém posição (sequência do transporte), origem, sequência original e comando completo. Todos os secundários recebem essa mesma sequência via FIFO confiável, sem enviar propostas; confirmam DATA e FIN por ACK. O primário entrega a si próprio o mesmo fluxo. Cada réplica valida a origem do fluxo, a sequência sem lacunas, a identidade e unicidade dos comandos, as contagens esperadas e a preservação de FIFO por origem; confronta os payloads dos próprios comandos com os originais.
+
+Apenas após a conclusão da fase em todos os membros, o orquestrador chama `commit_sequence(round_id)`. A chamada não fornece comandos ou ordem. A réplica valida o fluxo completo e aplica o lote em uma transação SQLite local. A próxima rodada não inicia antes de todas as réplicas concluírem a anterior. A ordem entre rodadas é sua concatenação.
+
+```mermaid
+sequenceDiagram
+    participant O as Orquestrador RPC
+    participant A as A (primario)
+    participant B as B
+    participant C as C
+    O->>A: preparar comandos locais e membros
+    O->>B: preparar comandos locais e membros
+    O->>C: preparar comandos locais e membros
+    Note over A,C: Fase 1: coleta tentativa (nenhuma escrita)
+    B->>A: DATA mB
+    C->>A: FIN (sem comando)
+    Note over A: mA local + mB via UDP, ordem FIFO de entrega
+    Note over A,C: Barreira de conclusao das transmissoes
+    Note over A,C: Fase 2: somente A envia o fluxo ordenado
+    A->>B: DATA pos1, mA, DATA pos2, mB
+    A->>C: DATA pos1, mA, DATA pos2, mB
+    B-->>A: ACKs
+    C-->>A: ACKs
+    Note over A,C: Fluxo completo, FIN e ACKs confirmados
+    O->>A: commit_sequence(rodada)
+    O->>B: commit_sequence(rodada)
+    O->>C: commit_sequence(rodada)
+    Note over A,C: Aplicacao da mesma sequencia no SQLite local
+```
+
+O diagrama omite ACKs, FINs e retries adicionais para legibilidade. `mA` e `mB` representam comandos conflitantes. No cenário padrão, A registra seu comando local durante a preparação (antes da transmissão), portanto ele tem prioridade sobre comandos remotos na mesma rodada. Isso é uma política de ordenação didática, não uma alegação de justiça ou prioridade cronológica real.
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `ticketing/sequencer.py` | Lógica do primário, validação de sequência e identidades |
+| `sequencer_peer.py` | Integração de fases, rotas UDP, aplicação local e evidências |
+| `reliable_multicast.py` | Transporte com rotas opcionais, padrão original preservado |
+| `ticketing/total_order.py`, `total_order_peer.py` | Acordo distribuído para comparação |
+| `ticketing/store.py` | SQLite e máquina de estados, transação local por lote |
+| `run_ticketing.py`, `console_ticketing.py` | Orquestração, interface, comparação de estados e contagem RPC |
+| `benchmark_part4.py` | Benchmark pareado, relatórios completos, comparação com modelo analítico |
+| `tests/test_sequencer.py` | Testes unitários e integração da nova estratégia |
+
+## 4. Garantias de consistência
+
+**Hipóteses:** grupo fixo e correto durante uma rodada, um único primário não bizantino, comandos válidos com IDs únicos, estados iniciais iguais, máquina de estados determinística, entrega eventual dentro do limite de retries e sucesso dos commits locais. Não se afirma tolerância a processos maliciosos, falhas permanentes ou partições.
+
+**Ordem total e integridade:** somente um emissor determina e distribui o fluxo. FIFO do primário entrega posições consecutivas e o protocolo exige todos os comandos esperados exatamente uma vez. Os membros corretos recebem a mesma sequência imutável, mesmo que os pacotes físicos cheguem fora de ordem ou sejam retransmitidos. Os IDs de comandos e a persistência evitam reaplicações; sequências com origem inválida, lacunas, duplicatas ou payload local divergente são rejeitadas.
+
+**Preservação de FIFO:** se um emissor origina `m1` antes de `m2` na mesma rodada, o primário aceita `m1` antes de `m2`. A sequência global conserva essa relação. A disseminação FIFO do primário preserva a sequência em todos os destinatários.
+
+**Estado e resultados:** dados iniciais iguais, mesma sequência global e mesma função de transição determinística implicam estados e resultados iguais após cada passo da sequência, por indução. Em uma reserva concorrente de um assento livre, exatamente a primeira operação de reserva é aceita e as posteriores são rejeitadas, nas mesmas posições em todos os membros. Cancelamentos e consultas usam as mesmas regras da Parte 2. A transação local por lote reduz exposição de estados intermediários dentro de um único SQLite.
+
+**Limites:** não há eleição de novo líder, recuperação de rodada, consenso sob falhas, atomicidade distribuída ou garantia de linearizabilidade de leituras concorrentes externas à CLI. Uma falha permanente do primário impede progresso; falha durante commits individuais pode deixar estados distintos e exige recuperação não implementada. O orquestrador também é necessário para progresso. A CLI só retorna depois de concluir a rodada em todos. A garantia se aplica às **rodadas concluídas com sucesso**, não à disponibilidade em qualquer falha. Os servidores não têm autenticação/TLS; use localhost ou rede de laboratório isolada. Não é um sistema de venda real.
+
+## 5. Custo teórico e modelo de comparação
+
+Seja `n` o número de réplicas, `m` o número total de comandos por rodada, `mP` o número de comandos locais do primário. Cada DATA ou FIN enviado pela rede é confirmado por um ACK. Não se conta autoentrega local. Sem perdas/retries:
+
+| Mecanismo | DATA + FIN de rede (sem ACK) | Total UDP com ACK |
+| --- | --- | --- |
+| Acordo distribuído | `m(n−1) + n(n−1) + mn(n−1) + n(n−1)` | `2(m+mn+2n)(n−1)` |
+| Sequenciador | `(m−mP) + (n−1) + m(n−1) + (n−1)` | `2[(m−mP)+(m+2)(n−1)]` |
+
+O acordo distribuído dissemina uma proposta por comando **por réplica** (termo `mn(n−1)`); o sequenciador elimina essa fase todos-para-todos e reduz o envio de comandos na fase inicial. O termo dominante em função de `m` e `n` passa de `O(m n²)` para `O(m n)`; FINs também passam de `O(n²)` para `O(n)`. O primário concentra processamento/tráfego. O número fixo de chamadas RPC de controle por rodada coordenada é igual nos dois modos; chamadas de polling variam com o tempo de execução. O benchmark conta separadamente datagramas UDP reais (DATA/FIN/ACK/retries) e chamadas RPC do orquestrador durante a rodada (incluindo polling/coleta), sem confundir uma chamada RPC com um pacote TCP. Não se afirma redução de bytes de rede ou latência em WAN a partir dessas métricas.
+
+## 6. Experimentos reproduzíveis
+
+### FIFO e acordo distribuído
+
 
 ```powershell
-python benchmark_part3.py --output-dir logs/benchmark_p3 --repetitions 3 --scales 3 5
+python benchmark_part3.py --output-dir logs/benchmark_p3 --repetitions 2 --scales 3 5
 ```
 
 O benchmark executa o mesmo cenário de duas reservas conflitantes em clusters novos para cada execução, nos modos `fifo` e `total`, com 3 e 5 réplicas, com e sem perda simulada. `com_perdas` descarta o primeiro DATA selecionado (`data_every=1`) e o primeiro ACK selecionado (`ack_every=3`, incluindo FIN quando se enquadra); retransmissões recuperam as perdas. Não é uma simulação de queda permanente de nós.
@@ -196,10 +256,10 @@ O relatório de cada rodada verifica:
 | `results_equal` | Resultado individual por ID de comando igual |
 | `udp_datagrams`, `retransmissions` | Datagramas realmente enviados de DATA, FIN, ACK, incluindo retries; não contam RPC/TCP |
 
-Os relatórios completos, tabelas e os resultados reais desta entrega estão em [`evidencias/`](evidencias/). A suíte mantém os 19 testes da Parte 2 e inclui novos testes de acordo, ordenação FIFO, rejeição de propostas inválidas/incompletas, transação local, ausência de escritas antes da entrega total, idempotência do commit, cinco concorrentes e operações em múltiplas rodadas.
+Os relatórios completos, tabelas e os resultados reais desta entrega estão em [`evidencias_parte3/`](evidencias_parte3/). A suíte mantém os 19 testes da Parte 2 e inclui novos testes de acordo, ordenação FIFO, rejeição de propostas inválidas/incompletas, transação local, ausência de escritas antes da entrega total, idempotência do commit, cinco concorrentes e operações em múltiplas rodadas.
 
 
-### Resultados obtidos (14/12/2026)
+#### Resultados obtidos (14/12/2026)
 
 Ambiente Linux local, Python 3.13.5, com processos independentes. Foram executadas **16 rodadas experimentais em clusters novos**: duas repetições por combinação de tamanho, regime de perda e modo de coordenação. Todas as 16 apresentaram transporte completo e FIFO válido. Os resultados abaixo são médias de duas execuções por configuração; convergência representa a proporção de execuções em que todos os estados coincidiram ao final.
 
@@ -216,22 +276,46 @@ Ambiente Linux local, Python 3.13.5, com processos independentes. Foram executad
 
 **Resultado:** a consistência passou de 0/8 no modo FIFO para 8/8 no modo total nos cenários conflitantes avaliados. Os oito experimentos de ordenação total também apresentaram históricos, ordens e resultados iguais. Em particular, a recuperação de perdas transitórias não foi suficiente para corrigir FIFO, enquanto o acordo sobre a sequência foi suficiente para os casos testados sob as hipóteses da Seção 5.
 
-A suíte integral passou com **30/30 testes** (19 regressões e 11 novos) em Python 3.13.5. Confira a [saída completa dos testes](evidencias/testes.txt), os [resultados CSV](evidencias/benchmark/resultados.csv), o [resumo JSON](evidencias/benchmark/resumo.json) e os [16 relatórios individuais](evidencias/benchmark/relatorios). Os resultados são evidências experimentais, não prova estatística para todas as cargas. As latências estão registradas nos relatórios para reprodução, mas não são usadas para inferir desempenho por terem sido medidas em localhost durante outras verificações.
+A suíte integral passou com **30/30 testes** (19 regressões e 11 novos) em Python 3.13.5. Confira a [saída completa dos testes](evidencias_parte3/testes.txt), os [resultados CSV](evidencias_parte3/benchmark/resultados.csv), o [resumo JSON](evidencias_parte3/benchmark/resumo.json) e os [16 relatórios individuais](evidencias_parte3/benchmark/relatorios). Os resultados são evidências experimentais, não prova estatística para todas as cargas. As latências estão registradas nos relatórios para reprodução, mas não são usadas para inferir desempenho por terem sido medidas em localhost durante outras verificações.
 
-## 7. Custo de coordenação e ponte para a Parte 4
 
-Se `n` é o número de réplicas e `m` é o total de comandos de uma rodada, na ausência de perdas e para multicast fan-out:
+### Acordo distribuído e sequenciador
 
-- FIFO: `m(n−1)` DATA de comandos + `n(n−1)` FIN, com um ACK para cada datagrama enviado.
-- Total: mantém a fase anterior e adiciona `mn(n−1)` DATA de propostas + `n(n−1)` FIN e respectivos ACKs.
+```powershell
+python benchmark_part4.py --output-dir logs/benchmark_p4 --repetitions 2 --scales 3 5
+python benchmark_part4.py --output-dir logs/contendores_p4 --repetitions 1 --scales 5 --workload contenders
+```
 
-Assim, sem perdas, o total teórico de datagramas UDP é `2(m+n)(n−1)` no FIFO e `2(m+mn+2n)(n−1)` no total. Não inclui RPC, processamento local ou retransmissões. Há custo quadrático em `n` na disseminação de propostas por comando. A barreira também espera o membro mais lento. Uma alternativa da Parte 4 poderá reduzir essa troca, por exemplo usando um sequenciador ou outro protocolo de coordenação mais leve; comparar com esta implementação mantendo o critério de consistência. Nenhum protocolo da Parte 4 foi antecipado.
+Cada execução usa um cluster novo, mesma aplicação e operações, mesmas condições de perda e mesmas validações. A ordem de execução dos modos é alternada entre as repetições. A condição `com_perdas` descarta a primeira recepção de DATA (`data_every=1`) e ACKs selecionados (`ack_every=3`, inclusive FIN quando aplicável). Trata-se da mesma injeção da Parte 3, não de falhas permanentes. O benchmark verifica FIFO, completude, payload, chaves, estados, históricos e resultados, além de um único vencedor por réplica. Valida a fórmula sem perdas e exige menos datagramas do sequenciador em cada par de execuções. O vencedor não precisa ser idêntico entre protocolos ou execuções independentes; o requisito é concordância dentro de cada execução.
 
-## 8. Entrega e material complementar
+### Resultados obtidos em 14/12/2026
 
-- [Validação e reprodução](docs/VALIDACAO.md)
-- [Decisões, hipóteses e garantias](docs/DECISOES_E_LIMITACOES.md)
+Ambiente Linux local, Python 3.13.5. **20 execuções comparativas em clusters novos:** 16 no cenário de duas reservas (duas repetições por configuração) e 4 no cenário de cinco concorrentes (uma repetição por configuração). Todas as 20 concluíram com transporte íntegro, FIFO válido, payloads iguais, estados, ordens, chaves, históricos e decisões idênticos entre as réplicas da respectiva execução. Os dez pares apresentaram redução de datagramas com o sequenciador.
+
+| Carga | Réplicas | Perdas | UDP distribuído | UDP sequenciador | Redução UDP | Retrans. dist./seq. | RPC dist./seq. |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Duas reservas | 3 | Não | 56 | 18 | 67.86% | 0 / 0 | 48 / 46.5 |
+| Duas reservas | 3 | Sim | 96 | 31 | 67.71% | 28 / 9 | 58.5 / 57 |
+| Duas reservas | 5 | Não | 176 | 34 | 80.68% | 0 / 0 | 80 / 75 |
+| Duas reservas | 5 | Sim | 304 | 59 | 80.59% | 88 / 17 | 95 / 95 |
+| Cinco concorrentes | 5 | Não | 320 | 64 | 80.00% | 0 / 0 | 80 / 80 |
+| Cinco concorrentes | 5 | Sim | 560 | 112 | 80.00% | 180 / 36 | 110 / 105 |
+
+A contagem RPC corresponde a invocações do orquestrador durante a rodada, inclusive polling e coleta de evidências; não corresponde à contagem de pacotes TCP. Os RPCs de inicialização, registro e encerramento ficam fora da métrica. Os modos mantêm as mesmas barreiras e quantidade fixa de invocações não relacionadas ao polling; a coluna mostra que o ganho UDP não decorreu de deslocar o envio de comandos para chamadas RPC adicionais. A latência é registrada nos relatórios, mas não usada para afirmar ganhos de desempenho (ambiente local e execuções concorrentes com outros testes).
+
+A redução variou de **67,71% a 80,68%**. As contagens sem perdas correspondem exatamente às fórmulas da seção 5. O custo de comunicação cai sem sacrificar a consistência sob as hipóteses da seção 4. A redução não mede bytes; os comandos de disseminação do sequenciador levam o payload completo.
+
+**Testes automatizados:** 43/43 aprovados em Python 3.13.5 (30 testes preservados da Parte 3 e 13 novos). Confira a [saída integral](evidencias/testes.txt), [benchmark principal CSV](evidencias/benchmark/resultados.csv), [resumo](evidencias/benchmark/resumo.json), [relatórios principais](evidencias/benchmark/relatorios), [cenário com cinco concorrentes CSV](evidencias/contendores/resultados.csv) e [relatórios adicionais](evidencias/contendores/relatorios).
+
+
+## 7. Material complementar
+
+- [Guia de validação](docs/VALIDACAO.md)
+- [Decisões e limitações](docs/DECISOES_E_LIMITACOES.md)
 - [Roteiro de apresentação](docs/ROTEIRO_APRESENTACAO.md)
-- [Evidências](evidencias/README.md)
+- [Comparação com sequenciador](evidencias/README.md)
+- [Evidências históricas da Parte 3](evidencias_parte3/README.md)
 
-A Parte 3 é entregue em repositório separado, com implementação e documentação. A Parte 2 permanece preservada. O vídeo não é citado na descrição específica da Parte 3; confirmar eventual exigência geral da disciplina.
+## 8. Conclusão
+
+Nos cenários de conflito, FIFO por emissor permitiu decisões divergentes. As duas estratégias de ordenação total mantiveram as réplicas de cada rodada concluída em acordo. O sequenciador reduziu o número de datagramas nos dez pares medidos, ao custo de concentrar a coordenação em um primário sem substituição automática.

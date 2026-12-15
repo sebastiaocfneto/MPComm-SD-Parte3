@@ -1,0 +1,64 @@
+{
+  "generated_utc": "2026-12-14T19:25:24.522436+00:00",
+  "workload": "contenders",
+  "repetitions_per_condition": 1,
+  "total_runs": 4,
+  "groups": [
+    {
+      "replicas": 5,
+      "loss": "sem_perdas",
+      "total": {
+        "runs": 1,
+        "convergent": 1,
+        "all_invariants": 1,
+        "mean_udp_datagrams": 320,
+        "mean_retransmissions": 0,
+        "mean_rpc_calls": 80,
+        "mean_elapsed_ms": 356.9
+      },
+      "sequencer": {
+        "runs": 1,
+        "convergent": 1,
+        "all_invariants": 1,
+        "mean_udp_datagrams": 64,
+        "mean_retransmissions": 0,
+        "mean_rpc_calls": 80,
+        "mean_elapsed_ms": 277.53
+      },
+      "udp_reduction_percent": 80.0
+    },
+    {
+      "replicas": 5,
+      "loss": "com_perdas",
+      "total": {
+        "runs": 1,
+        "convergent": 1,
+        "all_invariants": 1,
+        "mean_udp_datagrams": 560,
+        "mean_retransmissions": 180,
+        "mean_rpc_calls": 110,
+        "mean_elapsed_ms": 669.17
+      },
+      "sequencer": {
+        "runs": 1,
+        "convergent": 1,
+        "all_invariants": 1,
+        "mean_udp_datagrams": 112,
+        "mean_retransmissions": 36,
+        "mean_rpc_calls": 105,
+        "mean_elapsed_ms": 557.76
+      },
+      "udp_reduction_percent": 80.0
+    }
+  ],
+  "loss_model": {
+    "sem_perdas": [
+      0,
+      0
+    ],
+    "com_perdas": [
+      1,
+      3
+    ]
+  }
+}

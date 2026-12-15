@@ -67,7 +67,7 @@ def validate_delivery(log, counts):
 class TicketCluster:
     def __init__(self, output_dir, seats, peer_ids=('A', 'B', 'C'),
                  drop_data_every=0, drop_ack_every=0, mode='fifo'):
-        if mode not in ('fifo', 'total'):
+        if mode not in ('fifo', 'total', 'sequencer'):
             raise ValueError('Unknown coordination mode')
         self.mode = mode
         self.output_dir = Path(output_dir)
@@ -80,6 +80,7 @@ class TicketCluster:
         self.handles = []
         self.endpoints = {}
         self.group_port = None
+        self.rpc_calls = Counter()
 
     def launch(self, name, *args):
         handle = (self.output_dir / f'{name}.log').open('w', encoding='utf-8')
@@ -99,7 +100,8 @@ class TicketCluster:
             udp_port, rpc_port = free_port(udp=True), free_port()
             self.endpoints[pid] = rpc_port
             proc = self.launch(f'peer-{pid}',
-                               'total_order_peer.py' if self.mode == 'total' else 'ticketing_peer.py',
+                               {'fifo': 'ticketing_peer.py', 'total': 'total_order_peer.py',
+                                'sequencer': 'sequencer_peer.py'}[self.mode],
                                '--peer-id', pid, '--bind', '127.0.0.1',
                                '--group-port', self.group_port,
                                '--udp-port', udp_port, '--rpc-port', rpc_port,
@@ -115,6 +117,7 @@ class TicketCluster:
         return members
 
     def _call(self, pid, method, *args):
+        self.rpc_calls[method] += 1
         with rpc_client('127.0.0.1', self.endpoints[pid], timeout=8) as rpc:
             return getattr(rpc, method)(*args)
 
@@ -144,19 +147,23 @@ class TicketCluster:
         counts = {pid: len(scripts[pid]) for pid in self.peer_ids}
         round_id = uuid.uuid4().hex
         started = time.monotonic()
+        self.rpc_calls.clear()
         for pid in self.peer_ids:
             self._call(pid, 'prepare', round_id, members, counts, scripts[pid])
-        total = self.mode == 'total'
-        # The driver sets phase boundaries only. It never sends order keys or a
-        # sorted command list. Each replica independently agrees from UDP proposals.
-        status = self._start_phase(f'{round_id}:commands' if total else round_id, timeout)
+        ordered_mode = self.mode != 'fifo'
+        # The driver only sets phase boundaries. The order is calculated from
+        # UDP deliveries, either by all members (total) or the primary (sequencer).
+        status = self._start_phase(f'{round_id}:commands' if ordered_mode else round_id, timeout)
         protocols = {}
-        if total:
+        if ordered_mode:
+            prepare = 'prepare_proposals' if self.mode == 'total' else 'prepare_sequence'
+            phase = 'proposals' if self.mode == 'total' else 'sequence'
+            commit = 'commit_total' if self.mode == 'total' else 'commit_sequence'
             for pid in self.peer_ids:
-                self._call(pid, 'prepare_proposals', round_id)
-            status = self._start_phase(f'{round_id}:proposals', timeout)
+                self._call(pid, prepare, round_id)
+            status = self._start_phase(f'{round_id}:{phase}', timeout)
             for pid in self.peer_ids:
-                self._call(pid, 'commit_total', round_id)
+                self._call(pid, commit, round_id)
             protocols = {pid: self._call(pid, 'read_protocol') for pid in self.peer_ids}
         log = {pid: self._call(pid, 'read_log') for pid in self.peer_ids}
         states = {pid: self._call(pid, 'read_state') for pid in self.peer_ids}
@@ -177,12 +184,12 @@ class TicketCluster:
         results_equal = all({r['command']['command_id']: r['result'] for r in log[pid]} ==
                             {r['command']['command_id']: r['result'] for r in log[reference]}
                             for pid in self.peer_ids)
-        keys_equal = all(log[pid] == log[reference] for pid in self.peer_ids) if total else None
-        phase_stats = {pid: protocols[pid]['phase_stats'] if total else {'commands': status[pid]}
+        keys_equal = all(log[pid] == log[reference] for pid in self.peer_ids) if ordered_mode else None
+        phase_stats = {pid: protocols[pid]['phase_stats'] if ordered_mode else {'commands': status[pid]}
                        for pid in self.peer_ids}
         phase_values = [s for phases in phase_stats.values() for s in phases.values()]
-        if total and not all((states_equal, histories_equal, order_equal, results_equal, keys_equal)):
-            raise RuntimeError('Total-order consistency failure')
+        if ordered_mode and not all((states_equal, histories_equal, order_equal, results_equal, keys_equal)):
+            raise RuntimeError('Ordered-mode consistency failure')
         return {
             'round': round_id, 'mode': self.mode, 'counts_by_sender': counts,
             'fifo_valid': True, 'complete': True, 'payloads_equal': payloads_equal,
@@ -193,6 +200,8 @@ class TicketCluster:
             'protocols': protocols, 'phase_stats': phase_stats,
             'retransmissions': sum(s['retransmissions'] for s in phase_values),
             'udp_datagrams': sum(s['sent_udp'] + s['sent_ack_udp'] for s in phase_values),
+            'rpc_calls': sum(self.rpc_calls.values()),
+            'rpc_calls_by_method': dict(self.rpc_calls),
             'elapsed_ms': round((time.monotonic() - started) * 1000, 2),
         }
 
@@ -259,6 +268,7 @@ def execute(plan, *, output_dir, peer_ids=('A', 'B', 'C'),
                 'all_results_equal': all(r['results_equal'] for r in results),
                 'udp_datagrams': sum(r['udp_datagrams'] for r in results),
                 'retransmissions': sum(r['retransmissions'] for r in results),
+                'rpc_calls': sum(r['rpc_calls'] for r in results),
                 'elapsed_ms': round(sum(r['elapsed_ms'] for r in results), 2),
             }
             path = out / 'report.json'
@@ -273,12 +283,12 @@ def execute(plan, *, output_dir, peer_ids=('A', 'B', 'C'),
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Replicated ticket booking system (Part 3)')
+    ap = argparse.ArgumentParser(description='Replicated ticket booking system (Part 4)')
     opts = ap.add_mutually_exclusive_group(required=True)
     opts.add_argument('--scenario', choices=['independent', 'fifo', 'conflict', 'workflow'])
     opts.add_argument('--plan', type=Path, help='JSON file with seat definitions and rounds')
-    ap.add_argument('--mode', choices=['fifo', 'total'], default='total',
-                    help='FIFO baseline (Part 2) or total-order agreement (Part 3)')
+    ap.add_argument('--mode', choices=['fifo', 'total', 'sequencer'], default='sequencer',
+                    help='FIFO (Part 2), distributed agreement (Part 3), or primary sequencer (Part 4)')
     ap.add_argument('--peers', type=int, default=3, help='3-10 independent replicas')
     ap.add_argument('--drop-data-every', type=int, default=1,
                     help='Drop first DATA of every Nth sequence (0 disables)')

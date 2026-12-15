@@ -1,9 +1,25 @@
-# Roteiro de apresentação — Parte 3
+# Demonstração sugerida — Parte 3
 
-Divisão sugerida (a equipe escolhe os papéis):
+**Integrantes:** Islabelle Vitoria Mendonca Bastos, Felipe Sucupira de Oliveira e Sebastião Correa Fraga Neto. A distribuição abaixo é sugestão; deve ser acordada pelo grupo.
 
-**Integrante 1 — problema e comparação:** explicar que o último assento pode receber duas reservas concorrentes. Abrir o README, seção 1, e executar `python run_ticketing.py --scenario conflict --mode fifo`. Mostrar FIFO e entrega completa, mas titulares distintos. Não chamar FIFO de falha do transporte.
+## 1 — Contexto e problema
 
-**Integrante 2 — coordenação:** abrir `ticketing/total_order.py` (accept_command, outbound_proposals, agreed_order) e `total_order_peer.py` (prepare_proposals, commit_total). Explicar que cada réplica propõe timestamps e distribui todos os valores por UDP; todos calculam o máximo lexicográfico. Nenhum comando é executado no banco antes do acordo. A ordem não é escolhida pelo orquestrador.
+Abrir os READMEs das Partes 2 e 3. Explicar que FIFO preserva a ordem de um emissor, mas não resolve a disputa entre emissores. O acordo distribuído resolveu o problema com propostas de todas as réplicas, ao custo de muitas mensagens. O sequenciador mantém consistência das rodadas concluídas, reduzindo trocas com um primário.
 
-**Integrante 3 — evidências e garantia:** executar `python run_ticketing.py --scenario conflict --mode total`; mostrar `order_equal`, `histories_equal` e `replicas_equal` verdadeiros. Abrir o report JSON e comparar as decisões para os dois clientes. Mostrar os resultados do benchmark em `evidencias/`, explicar o aumento de datagramas e a possibilidade de otimização na Parte 4. Rodar os testes, se necessário. Esclarecer: garantia ao final de rodadas concluídas, sem tolerância a crash ou atomicidade global.
+## 2 — Mecanismo
+
+Abrir `ticketing/sequencer.py`, `sequencer_peer.py` e a arquitetura do README. Mostrar que a coleta de comandos é dirigida ao primário, que em seguida difunde uma única sequência por UDP confiável. A reserva só é aplicada depois de validar o fluxo completo. Explicar FIFO, ACK, retransmissão e transação SQLite local. O primário concentra a coordenação e sua queda impede progresso (sem eleição/recuperação).
+
+## 3 — Evidências
+
+Executar:
+
+```powershell
+python run_ticketing.py --scenario conflict --mode total
+python run_ticketing.py --scenario conflict --mode sequencer
+python run_ticketing.py --scenario conflict --mode sequencer --peers 5
+```
+
+Comparar estados iguais, ordem e históricos iguais, quantidade de datagramas e retransmissões. Abrir a tabela do README e `evidencias/benchmark/resultados.csv`. Demonstrar que o teste com perdas transitórias também mantém um único vencedor. Não afirmar que um primário falho pode ser substituído ou que há linearizabilidade global.
+
+Para apresentação completa do trabalho, conectar Parte 1 (RPC, UDP confiável e FIFO), Parte 2 (domínio de reservas), Parte 3 (acordo distribuído e sequenciador). Todos os integrantes devem participar, conforme a exigência geral do trabalho.

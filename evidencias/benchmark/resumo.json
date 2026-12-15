@@ -1,8 +1,102 @@
 {
-  "generated_utc": "2026-12-14T18:20:57.795745+00:00",
-  "scenario": "conflict (two reservations for one seat)",
+  "generated_utc": "2026-12-14T19:26:05.338564+00:00",
+  "workload": "conflict",
   "repetitions_per_condition": 2,
   "total_runs": 16,
+  "groups": [
+    {
+      "replicas": 3,
+      "loss": "sem_perdas",
+      "total": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 56,
+        "mean_retransmissions": 0,
+        "mean_rpc_calls": 48,
+        "mean_elapsed_ms": 248.78
+      },
+      "sequencer": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 18,
+        "mean_retransmissions": 0,
+        "mean_rpc_calls": 46.5,
+        "mean_elapsed_ms": 193.3
+      },
+      "udp_reduction_percent": 67.86
+    },
+    {
+      "replicas": 3,
+      "loss": "com_perdas",
+      "total": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 96,
+        "mean_retransmissions": 28,
+        "mean_rpc_calls": 58.5,
+        "mean_elapsed_ms": 399.06
+      },
+      "sequencer": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 31,
+        "mean_retransmissions": 9,
+        "mean_rpc_calls": 57,
+        "mean_elapsed_ms": 494.46
+      },
+      "udp_reduction_percent": 67.71
+    },
+    {
+      "replicas": 5,
+      "loss": "sem_perdas",
+      "total": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 176,
+        "mean_retransmissions": 0,
+        "mean_rpc_calls": 80,
+        "mean_elapsed_ms": 242.44
+      },
+      "sequencer": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 34,
+        "mean_retransmissions": 0,
+        "mean_rpc_calls": 75,
+        "mean_elapsed_ms": 218.47
+      },
+      "udp_reduction_percent": 80.68
+    },
+    {
+      "replicas": 5,
+      "loss": "com_perdas",
+      "total": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 304,
+        "mean_retransmissions": 88,
+        "mean_rpc_calls": 95,
+        "mean_elapsed_ms": 415.75
+      },
+      "sequencer": {
+        "runs": 2,
+        "convergent": 2,
+        "all_invariants": 2,
+        "mean_udp_datagrams": 59,
+        "mean_retransmissions": 17,
+        "mean_rpc_calls": 95,
+        "mean_elapsed_ms": 400.95
+      },
+      "udp_reduction_percent": 80.59
+    }
+  ],
   "loss_model": {
     "sem_perdas": [
       0,
@@ -12,111 +106,5 @@
       1,
       3
     ]
-  },
-  "groups": [
-    {
-      "replicas": 3,
-      "loss": "sem_perdas",
-      "mode": "fifo",
-      "runs": 2,
-      "convergent": 0,
-      "equal_orders": 0,
-      "equal_histories": 0,
-      "equal_results": 0,
-      "mean_datagrams": 20,
-      "mean_retransmissions": 0,
-      "mean_elapsed_ms": 99.76
-    },
-    {
-      "replicas": 3,
-      "loss": "sem_perdas",
-      "mode": "total",
-      "runs": 2,
-      "convergent": 2,
-      "equal_orders": 2,
-      "equal_histories": 2,
-      "equal_results": 2,
-      "mean_datagrams": 56,
-      "mean_retransmissions": 0,
-      "mean_elapsed_ms": 220.4
-    },
-    {
-      "replicas": 3,
-      "loss": "com_perdas",
-      "mode": "fifo",
-      "runs": 2,
-      "convergent": 0,
-      "equal_orders": 0,
-      "equal_histories": 0,
-      "equal_results": 0,
-      "mean_datagrams": 36,
-      "mean_retransmissions": 10,
-      "mean_elapsed_ms": 195.51
-    },
-    {
-      "replicas": 3,
-      "loss": "com_perdas",
-      "mode": "total",
-      "runs": 2,
-      "convergent": 2,
-      "equal_orders": 2,
-      "equal_histories": 2,
-      "equal_results": 2,
-      "mean_datagrams": 96,
-      "mean_retransmissions": 28,
-      "mean_elapsed_ms": 409.46
-    },
-    {
-      "replicas": 5,
-      "loss": "sem_perdas",
-      "mode": "fifo",
-      "runs": 2,
-      "convergent": 0,
-      "equal_orders": 0,
-      "equal_histories": 0,
-      "equal_results": 0,
-      "mean_datagrams": 56,
-      "mean_retransmissions": 0,
-      "mean_elapsed_ms": 123.57
-    },
-    {
-      "replicas": 5,
-      "loss": "sem_perdas",
-      "mode": "total",
-      "runs": 2,
-      "convergent": 2,
-      "equal_orders": 2,
-      "equal_histories": 2,
-      "equal_results": 2,
-      "mean_datagrams": 176,
-      "mean_retransmissions": 0,
-      "mean_elapsed_ms": 280.99
-    },
-    {
-      "replicas": 5,
-      "loss": "com_perdas",
-      "mode": "fifo",
-      "runs": 2,
-      "convergent": 0,
-      "equal_orders": 0,
-      "equal_histories": 0,
-      "equal_results": 0,
-      "mean_datagrams": 104,
-      "mean_retransmissions": 28,
-      "mean_elapsed_ms": 226.45
-    },
-    {
-      "replicas": 5,
-      "loss": "com_perdas",
-      "mode": "total",
-      "runs": 2,
-      "convergent": 2,
-      "equal_orders": 2,
-      "equal_histories": 2,
-      "equal_results": 2,
-      "mean_datagrams": 304,
-      "mean_retransmissions": 88,
-      "mean_elapsed_ms": 429.0
-    }
-  ]
+  }
 }

@@ -22,7 +22,7 @@ def decode_packet(data):
 
 
 class RoundState:
-    def __init__(self, round_id, peer_id, members, n_msgs=None, *, counts=None, on_deliver=None):
+    def __init__(self, round_id, peer_id, members, n_msgs=None, *, counts=None, on_deliver=None, routes=None):
         self.round_id = round_id
         self.peer_id = peer_id
         self.members = {m['id']: dict(m) for m in members}
@@ -40,6 +40,21 @@ class RoundState:
         ):
             raise ValueError('Invalid per-sender message counts')
         self.counts = dict(counts)
+        # Default: the original all-to-all multicast. Optional directed routes
+        # enable reliable unicast to a sequencer and one-to-many dissemination.
+        if routes is None:
+            routes = {pid: [other for other in self.members if other != pid]
+                      for pid in self.members}
+        if set(routes) != set(self.members):
+            raise ValueError('Invalid routing membership')
+        self.routes = {}
+        for origin, destinations in routes.items():
+            if (len(set(destinations)) != len(destinations) or origin in destinations
+                    or not set(destinations) <= set(self.members)):
+                raise ValueError('Invalid directed routes')
+            self.routes[origin] = tuple(destinations)
+        self.expected_senders = {pid for pid in self.members
+                                 if pid == peer_id or peer_id in self.routes[pid]}
         self.n_msgs = n_msgs
         self.on_deliver = on_deliver
         self.lock = threading.RLock()
@@ -67,7 +82,7 @@ class RoundState:
         by the caller and remains eligible for retransmission.
         """
         with self.lock:
-            if sender not in self.members or not isinstance(seq, int) or isinstance(seq, bool):
+            if sender not in self.expected_senders or not isinstance(seq, int) or isinstance(seq, bool):
                 return False
             if seq < 0 or seq >= self.counts[sender]:
                 return False
@@ -95,20 +110,20 @@ class RoundState:
 
     def receive_fin(self, sender, count):
         with self.lock:
-            if sender not in self.members or count != self.counts[sender]:
+            if sender not in self.expected_senders or count != self.counts[sender]:
                 return False
             self.finished_senders.add(sender)
             return True
 
     def all_received(self):
         with self.lock:
-            return (len(self.finished_senders) == len(self.members)
-                    and all(self.next_seq[pid] == count
-                            for pid, count in self.counts.items()))
+            return (self.finished_senders == self.expected_senders
+                    and all(self.next_seq[pid] == self.counts[pid]
+                            for pid in self.expected_senders))
 
     def stats(self):
         with self.lock:
-            return {'delivered': len(self.delivered), 'expected': sum(self.counts.values()),
+            return {'delivered': len(self.delivered), 'expected': sum(self.counts[pid] for pid in self.expected_senders),
                     'sent_udp': self.sent_udp, 'sent_ack_udp': self.sent_ack_udp,
                     'retransmissions': self.retransmissions,
                     'dropped_udp': self.dropped_udp, 'tx_complete': self.tx_complete,
@@ -164,7 +179,7 @@ class MulticastSender:
     def run(self):
         try:
             myid = self.state.peer_id
-            peers = [pid for pid in self.state.members if pid != myid]
+            peers = self.state.routes[myid]
             for seq in range(self.state.counts[myid]):
                 command = self.commands[seq] if self.commands is not None else None
                 # Stage-local mode is used to reproduce concurrent local commits

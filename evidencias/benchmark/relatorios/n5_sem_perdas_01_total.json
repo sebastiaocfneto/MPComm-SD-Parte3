@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-14T18:20:25.513838+00:00",
+  "generated_utc": "2026-12-14T19:25:35.345823+00:00",
   "members": [
     "A",
     "B",
@@ -24,7 +24,7 @@
   },
   "round_results": [
     {
-      "round": "d8f7c430108e49b58a2c7aafee063235",
+      "round": "148374c6873d4b2a87b462d0932e564a",
       "mode": "total",
       "counts_by_sender": {
         "A": 1,
@@ -522,7 +522,7 @@
           "reported": false,
           "error": null,
           "peer_id": "A",
-          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "round": "148374c6873d4b2a87b462d0932e564a:proposals",
           "completed": true
         },
         "B": {
@@ -537,7 +537,7 @@
           "reported": false,
           "error": null,
           "peer_id": "B",
-          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "round": "148374c6873d4b2a87b462d0932e564a:proposals",
           "completed": true
         },
         "C": {
@@ -552,7 +552,7 @@
           "reported": false,
           "error": null,
           "peer_id": "C",
-          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "round": "148374c6873d4b2a87b462d0932e564a:proposals",
           "completed": true
         },
         "D": {
@@ -567,7 +567,7 @@
           "reported": false,
           "error": null,
           "peer_id": "D",
-          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "round": "148374c6873d4b2a87b462d0932e564a:proposals",
           "completed": true
         },
         "E": {
@@ -582,7 +582,7 @@
           "reported": false,
           "error": null,
           "peer_id": "E",
-          "round": "d8f7c430108e49b58a2c7aafee063235:proposals",
+          "round": "148374c6873d4b2a87b462d0932e564a:proposals",
           "completed": true
         }
       },
@@ -700,7 +700,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -726,7 +726,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -892,19 +892,6 @@
               }
             },
             {
-              "sender": "C",
-              "seq": 1,
-              "command": {
-                "clock": 2,
-                "command_id": "race-B",
-                "origin": "B",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
               "sender": "A",
               "seq": 1,
               "command": {
@@ -919,6 +906,19 @@
             },
             {
               "sender": "D",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -1084,19 +1084,6 @@
               }
             },
             {
-              "sender": "B",
-              "seq": 1,
-              "command": {
-                "clock": 2,
-                "command_id": "race-A",
-                "origin": "A",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
               "sender": "A",
               "seq": 1,
               "command": {
@@ -1116,6 +1103,19 @@
                 "clock": 2,
                 "command_id": "race-B",
                 "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
                 "seq": 0
               },
               "result": {
@@ -1276,6 +1276,19 @@
               }
             },
             {
+              "sender": "A",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
               "sender": "C",
               "seq": 1,
               "command": {
@@ -1295,19 +1308,6 @@
                 "clock": 2,
                 "command_id": "race-A",
                 "origin": "A",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
-              "sender": "A",
-              "seq": 1,
-              "command": {
-                "clock": 2,
-                "command_id": "race-B",
-                "origin": "B",
                 "seq": 0
               },
               "result": {
@@ -1468,32 +1468,6 @@
               }
             },
             {
-              "sender": "C",
-              "seq": 1,
-              "command": {
-                "clock": 2,
-                "command_id": "race-B",
-                "origin": "B",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
-              "sender": "B",
-              "seq": 1,
-              "command": {
-                "clock": 2,
-                "command_id": "race-A",
-                "origin": "A",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
               "sender": "A",
               "seq": 1,
               "command": {
@@ -1513,6 +1487,32 @@
                 "clock": 2,
                 "command_id": "race-B",
                 "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "B",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
                 "seq": 0
               },
               "result": {
@@ -1682,7 +1682,20 @@
       },
       "retransmissions": 0,
       "udp_datagrams": 176,
-      "elapsed_ms": 302.04
+      "rpc_calls": 80,
+      "rpc_calls_by_method": {
+        "prepare": 5,
+        "stage_local": 10,
+        "start_multicast": 10,
+        "get_status": 25,
+        "prepare_proposals": 5,
+        "commit_total": 5,
+        "read_protocol": 5,
+        "read_log": 5,
+        "read_state": 5,
+        "read_history": 5
+      },
+      "elapsed_ms": 240.43
     }
   ],
   "all_fifo_valid": true,
@@ -1694,5 +1707,6 @@
   "all_results_equal": true,
   "udp_datagrams": 176,
   "retransmissions": 0,
-  "elapsed_ms": 302.04
+  "rpc_calls": 80,
+  "elapsed_ms": 240.43
 }

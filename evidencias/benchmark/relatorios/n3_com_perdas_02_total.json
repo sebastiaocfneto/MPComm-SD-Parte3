@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-14T18:20:14.424847+00:00",
+  "generated_utc": "2026-12-14T19:25:30.601978+00:00",
   "members": [
     "A",
     "B",
@@ -22,7 +22,7 @@
   },
   "round_results": [
     {
-      "round": "2fd33072ab054dd080ec46ccee7e8c8b",
+      "round": "c858a260b06c44cc830f39da13dc6717",
       "mode": "total",
       "counts_by_sender": {
         "A": 1,
@@ -62,7 +62,7 @@
           {
             "event_id": "concert-2026",
             "seat_id": "A1",
-            "holder": "Ana"
+            "holder": "Bruno"
           },
           {
             "event_id": "concert-2026",
@@ -74,7 +74,7 @@
           {
             "event_id": "concert-2026",
             "seat_id": "A1",
-            "holder": "Ana"
+            "holder": "Bruno"
           },
           {
             "event_id": "concert-2026",
@@ -86,7 +86,7 @@
           {
             "event_id": "concert-2026",
             "seat_id": "A1",
-            "holder": "Ana"
+            "holder": "Bruno"
           },
           {
             "event_id": "concert-2026",
@@ -97,6 +97,25 @@
       },
       "logs": {
         "A": [
+          {
+            "sender": "B",
+            "seq": 0,
+            "command": {
+              "command_id": "race-B",
+              "customer": "Bruno",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
+            },
+            "order_key": [
+              2,
+              "A"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
           {
             "sender": "A",
             "seq": 0,
@@ -109,25 +128,6 @@
             },
             "order_key": [
               2,
-              "B"
-            ],
-            "result": {
-              "status": "ACCEPTED",
-              "reason": "RESERVED"
-            }
-          },
-          {
-            "sender": "B",
-            "seq": 0,
-            "command": {
-              "command_id": "race-B",
-              "customer": "Bruno",
-              "event_id": "concert-2026",
-              "op": "RESERVE",
-              "seat_id": "A1"
-            },
-            "order_key": [
-              2,
               "C"
             ],
             "result": {
@@ -138,25 +138,6 @@
         ],
         "B": [
           {
-            "sender": "A",
-            "seq": 0,
-            "command": {
-              "command_id": "race-A",
-              "customer": "Ana",
-              "event_id": "concert-2026",
-              "op": "RESERVE",
-              "seat_id": "A1"
-            },
-            "order_key": [
-              2,
-              "B"
-            ],
-            "result": {
-              "status": "ACCEPTED",
-              "reason": "RESERVED"
-            }
-          },
-          {
             "sender": "B",
             "seq": 0,
             "command": {
@@ -165,6 +146,25 @@
               "event_id": "concert-2026",
               "seat_id": "A1",
               "customer": "Bruno"
+            },
+            "order_key": [
+              2,
+              "A"
+            ],
+            "result": {
+              "status": "ACCEPTED",
+              "reason": "RESERVED"
+            }
+          },
+          {
+            "sender": "A",
+            "seq": 0,
+            "command": {
+              "command_id": "race-A",
+              "customer": "Ana",
+              "event_id": "concert-2026",
+              "op": "RESERVE",
+              "seat_id": "A1"
             },
             "order_key": [
               2,
@@ -178,18 +178,18 @@
         ],
         "C": [
           {
-            "sender": "A",
+            "sender": "B",
             "seq": 0,
             "command": {
-              "command_id": "race-A",
-              "customer": "Ana",
+              "command_id": "race-B",
+              "customer": "Bruno",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
             },
             "order_key": [
               2,
-              "B"
+              "A"
             ],
             "result": {
               "status": "ACCEPTED",
@@ -197,11 +197,11 @@
             }
           },
           {
-            "sender": "B",
+            "sender": "A",
             "seq": 0,
             "command": {
-              "command_id": "race-B",
-              "customer": "Bruno",
+              "command_id": "race-A",
+              "customer": "Ana",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -220,12 +220,12 @@
       "histories": {
         "A": [
           {
-            "command_id": "race-A",
-            "sender": "A",
+            "command_id": "race-B",
+            "sender": "B",
             "seq": 0,
             "command": {
-              "command_id": "race-A",
-              "customer": "Ana",
+              "command_id": "race-B",
+              "customer": "Bruno",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -236,12 +236,12 @@
             }
           },
           {
-            "command_id": "race-B",
-            "sender": "B",
+            "command_id": "race-A",
+            "sender": "A",
             "seq": 0,
             "command": {
-              "command_id": "race-B",
-              "customer": "Bruno",
+              "command_id": "race-A",
+              "customer": "Ana",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -254,12 +254,12 @@
         ],
         "B": [
           {
-            "command_id": "race-A",
-            "sender": "A",
+            "command_id": "race-B",
+            "sender": "B",
             "seq": 0,
             "command": {
-              "command_id": "race-A",
-              "customer": "Ana",
+              "command_id": "race-B",
+              "customer": "Bruno",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -270,12 +270,12 @@
             }
           },
           {
-            "command_id": "race-B",
-            "sender": "B",
+            "command_id": "race-A",
+            "sender": "A",
             "seq": 0,
             "command": {
-              "command_id": "race-B",
-              "customer": "Bruno",
+              "command_id": "race-A",
+              "customer": "Ana",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -288,12 +288,12 @@
         ],
         "C": [
           {
-            "command_id": "race-A",
-            "sender": "A",
+            "command_id": "race-B",
+            "sender": "B",
             "seq": 0,
             "command": {
-              "command_id": "race-A",
-              "customer": "Ana",
+              "command_id": "race-B",
+              "customer": "Bruno",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -304,12 +304,12 @@
             }
           },
           {
-            "command_id": "race-B",
-            "sender": "B",
+            "command_id": "race-A",
+            "sender": "A",
             "seq": 0,
             "command": {
-              "command_id": "race-B",
-              "customer": "Bruno",
+              "command_id": "race-A",
+              "customer": "Ana",
               "event_id": "concert-2026",
               "op": "RESERVE",
               "seat_id": "A1"
@@ -334,7 +334,7 @@
           "reported": false,
           "error": null,
           "peer_id": "A",
-          "round": "2fd33072ab054dd080ec46ccee7e8c8b:proposals",
+          "round": "c858a260b06c44cc830f39da13dc6717:proposals",
           "completed": true
         },
         "B": {
@@ -349,7 +349,7 @@
           "reported": false,
           "error": null,
           "peer_id": "B",
-          "round": "2fd33072ab054dd080ec46ccee7e8c8b:proposals",
+          "round": "c858a260b06c44cc830f39da13dc6717:proposals",
           "completed": true
         },
         "C": {
@@ -364,7 +364,7 @@
           "reported": false,
           "error": null,
           "peer_id": "C",
-          "round": "2fd33072ab054dd080ec46ccee7e8c8b:proposals",
+          "round": "c858a260b06c44cc830f39da13dc6717:proposals",
           "completed": true
         }
       },
@@ -430,6 +430,32 @@
               }
             },
             {
+              "sender": "C",
+              "seq": 0,
+              "command": {
+                "clock": 1,
+                "command_id": "race-B",
+                "origin": "B",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
               "sender": "B",
               "seq": 0,
               "command": {
@@ -449,32 +475,6 @@
                 "clock": 2,
                 "command_id": "race-A",
                 "origin": "A",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
-              "sender": "C",
-              "seq": 0,
-              "command": {
-                "clock": 1,
-                "command_id": "race-A",
-                "origin": "A",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
-              "sender": "C",
-              "seq": 1,
-              "command": {
-                "clock": 2,
-                "command_id": "race-B",
-                "origin": "B",
                 "seq": 0
               },
               "result": {
@@ -570,23 +570,10 @@
               }
             },
             {
-              "sender": "A",
+              "sender": "C",
               "seq": 0,
               "command": {
                 "clock": 1,
-                "command_id": "race-A",
-                "origin": "A",
-                "seq": 0
-              },
-              "result": {
-                "accepted": true
-              }
-            },
-            {
-              "sender": "A",
-              "seq": 1,
-              "command": {
-                "clock": 2,
                 "command_id": "race-B",
                 "origin": "B",
                 "seq": 0
@@ -597,6 +584,19 @@
             },
             {
               "sender": "C",
+              "seq": 1,
+              "command": {
+                "clock": 2,
+                "command_id": "race-A",
+                "origin": "A",
+                "seq": 0
+              },
+              "result": {
+                "accepted": true
+              }
+            },
+            {
+              "sender": "A",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -609,7 +609,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "A",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -652,11 +652,11 @@
         "C": {
           "tentative": [
             {
-              "sender": "A",
+              "sender": "B",
               "seq": 0,
               "command": {
-                "command_id": "race-A",
-                "customer": "Ana",
+                "command_id": "race-B",
+                "customer": "Bruno",
                 "event_id": "concert-2026",
                 "op": "RESERVE",
                 "seat_id": "A1"
@@ -667,11 +667,11 @@
               }
             },
             {
-              "sender": "B",
+              "sender": "A",
               "seq": 0,
               "command": {
-                "command_id": "race-B",
-                "customer": "Bruno",
+                "command_id": "race-A",
+                "customer": "Ana",
                 "event_id": "concert-2026",
                 "op": "RESERVE",
                 "seat_id": "A1"
@@ -687,9 +687,9 @@
               "sender": "C",
               "seq": 0,
               "command": {
-                "origin": "A",
+                "origin": "B",
                 "seq": 0,
-                "command_id": "race-A",
+                "command_id": "race-B",
                 "clock": 1
               },
               "result": {
@@ -700,9 +700,9 @@
               "sender": "C",
               "seq": 1,
               "command": {
-                "origin": "B",
+                "origin": "A",
                 "seq": 0,
-                "command_id": "race-B",
+                "command_id": "race-A",
                 "clock": 2
               },
               "result": {
@@ -872,7 +872,20 @@
       },
       "retransmissions": 28,
       "udp_datagrams": 96,
-      "elapsed_ms": 371.67
+      "rpc_calls": 60,
+      "rpc_calls_by_method": {
+        "prepare": 3,
+        "stage_local": 6,
+        "start_multicast": 6,
+        "get_status": 27,
+        "prepare_proposals": 3,
+        "commit_total": 3,
+        "read_protocol": 3,
+        "read_log": 3,
+        "read_state": 3,
+        "read_history": 3
+      },
+      "elapsed_ms": 421.45
     }
   ],
   "all_fifo_valid": true,
@@ -884,5 +897,6 @@
   "all_results_equal": true,
   "udp_datagrams": 96,
   "retransmissions": 28,
-  "elapsed_ms": 371.67
+  "rpc_calls": 60,
+  "elapsed_ms": 421.45
 }

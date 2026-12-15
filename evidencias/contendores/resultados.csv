@@ -1,0 +1,5 @@
+case,workload,replicas,commands,loss,repetition,mode,fifo,complete,states_equal,order_equal,histories_equal,results_equal,udp_datagrams,theoretical_no_loss,retransmissions,rpc_calls,elapsed_ms,report
+n5_sem_perdas_01_total,contenders,5,5,sem_perdas,1,total,True,True,True,True,True,True,320,320,0,80,356.9,relatorios/n5_sem_perdas_01_total.json
+n5_sem_perdas_01_sequencer,contenders,5,5,sem_perdas,1,sequencer,True,True,True,True,True,True,64,64,0,80,277.53,relatorios/n5_sem_perdas_01_sequencer.json
+n5_com_perdas_01_total,contenders,5,5,com_perdas,1,total,True,True,True,True,True,True,560,320,180,110,669.17,relatorios/n5_com_perdas_01_total.json
+n5_com_perdas_01_sequencer,contenders,5,5,com_perdas,1,sequencer,True,True,True,True,True,True,112,64,36,105,557.76,relatorios/n5_com_perdas_01_sequencer.json

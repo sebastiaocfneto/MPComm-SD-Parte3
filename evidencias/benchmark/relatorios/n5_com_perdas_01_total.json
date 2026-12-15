@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-14T18:20:47.922692+00:00",
+  "generated_utc": "2026-12-14T19:25:51.985528+00:00",
   "members": [
     "A",
     "B",
@@ -24,7 +24,7 @@
   },
   "round_results": [
     {
-      "round": "a18c44f34a3e49e5b5b3e706c1b78e65",
+      "round": "fda098b03f5e4c1680fe42641d9290fe",
       "mode": "total",
       "counts_by_sender": {
         "A": 1,
@@ -522,7 +522,7 @@
           "reported": false,
           "error": null,
           "peer_id": "A",
-          "round": "a18c44f34a3e49e5b5b3e706c1b78e65:proposals",
+          "round": "fda098b03f5e4c1680fe42641d9290fe:proposals",
           "completed": true
         },
         "B": {
@@ -537,7 +537,7 @@
           "reported": false,
           "error": null,
           "peer_id": "B",
-          "round": "a18c44f34a3e49e5b5b3e706c1b78e65:proposals",
+          "round": "fda098b03f5e4c1680fe42641d9290fe:proposals",
           "completed": true
         },
         "C": {
@@ -552,7 +552,7 @@
           "reported": false,
           "error": null,
           "peer_id": "C",
-          "round": "a18c44f34a3e49e5b5b3e706c1b78e65:proposals",
+          "round": "fda098b03f5e4c1680fe42641d9290fe:proposals",
           "completed": true
         },
         "D": {
@@ -567,7 +567,7 @@
           "reported": false,
           "error": null,
           "peer_id": "D",
-          "round": "a18c44f34a3e49e5b5b3e706c1b78e65:proposals",
+          "round": "fda098b03f5e4c1680fe42641d9290fe:proposals",
           "completed": true
         },
         "E": {
@@ -582,7 +582,7 @@
           "reported": false,
           "error": null,
           "peer_id": "E",
-          "round": "a18c44f34a3e49e5b5b3e706c1b78e65:proposals",
+          "round": "fda098b03f5e4c1680fe42641d9290fe:proposals",
           "completed": true
         }
       },
@@ -700,7 +700,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -713,7 +713,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -726,7 +726,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -739,7 +739,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -892,7 +892,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -905,7 +905,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -918,7 +918,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -931,7 +931,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -1468,7 +1468,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -1481,7 +1481,7 @@
               }
             },
             {
-              "sender": "C",
+              "sender": "D",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -1494,7 +1494,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 0,
               "command": {
                 "clock": 1,
@@ -1507,7 +1507,7 @@
               }
             },
             {
-              "sender": "D",
+              "sender": "C",
               "seq": 1,
               "command": {
                 "clock": 2,
@@ -1682,7 +1682,20 @@
       },
       "retransmissions": 88,
       "udp_datagrams": 304,
-      "elapsed_ms": 425.51
+      "rpc_calls": 95,
+      "rpc_calls_by_method": {
+        "prepare": 5,
+        "stage_local": 10,
+        "start_multicast": 10,
+        "get_status": 40,
+        "prepare_proposals": 5,
+        "commit_total": 5,
+        "read_protocol": 5,
+        "read_log": 5,
+        "read_state": 5,
+        "read_history": 5
+      },
+      "elapsed_ms": 410.38
     }
   ],
   "all_fifo_valid": true,
@@ -1694,5 +1707,6 @@
   "all_results_equal": true,
   "udp_datagrams": 304,
   "retransmissions": 88,
-  "elapsed_ms": 425.51
+  "rpc_calls": 95,
+  "elapsed_ms": 410.38
 }
